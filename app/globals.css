@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, sans-serif;
+}
+
+:root {
+  --bg: #fbfcff;
+  --ink: #1b2440;
+  --mute: #59627d;
+  --blue: #3556e8;
+  --sky: #cfeaff;
+  --mint: #cdf4e2;
+  --peach: #ffdccb;
+  --lilac: #e4dcff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
