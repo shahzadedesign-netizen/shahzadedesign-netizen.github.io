@@ -34,6 +34,97 @@ const videoProjects = [
   },
 ];
 
+const growthProjects = [
+  {
+    title: "آموزش هوش مصنوعی",
+    followers: "۱۲۰ هزار",
+    theme: "bg-[linear-gradient(135deg,#7141c8,#ba54cc)]",
+    beforeImage: "",
+    afterImage: "",
+  },
+  {
+    title: "آموزش اینستاگرام",
+    followers: "۷۰ هزار",
+    theme: "bg-[linear-gradient(135deg,#197aa8,#55c9bd)]",
+    beforeImage: "",
+    afterImage: "",
+  },
+  {
+    title: "پزشکی",
+    followers: "۲۷ هزار",
+    theme: "bg-[linear-gradient(135deg,#db7758,#f2b467)]",
+    beforeImage: "",
+    afterImage: "",
+  },
+  {
+    title: "طلا و جواهر",
+    followers: "۵ هزار",
+    theme: "bg-[linear-gradient(135deg,#4c5aa7,#8b82df)]",
+    beforeImage: "",
+    afterImage: "",
+  },
+];
+
+function ProjectPagePreview({
+  project,
+  stage,
+  src,
+}: {
+  project: string;
+  stage: "قبل" | "بعد";
+  src: string;
+}) {
+  return (
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] border border-white/80 bg-white shadow-[0_10px_24px_rgba(20,25,55,.2)]">
+      {src ? (
+        <Image
+          className="object-cover"
+          src={src}
+          alt={`صفحه ${project} ${stage} از پروژه`}
+          fill
+          sizes="(max-width: 700px) 42vw, 220px"
+          unoptimized
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col bg-white p-2 text-[var(--ink)] sm:p-3">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 text-[9px] font-bold sm:text-[10px]">
+            <span className="truncate">پیج نمونه</span>
+            <span aria-hidden="true">•••</span>
+          </div>
+          <div className="mt-2 flex items-center gap-1.5 sm:gap-2">
+            <div
+              className={`size-7 shrink-0 rounded-full border-2 border-white shadow-sm sm:size-9 ${stage === "قبل" ? "bg-[linear-gradient(135deg,#c8c0eb,#e9e5fa)]" : "bg-[linear-gradient(135deg,#3556e8,#8ac9ff)]"}`}
+            />
+            <div className="min-w-0 flex-1">
+              <div className="h-1.5 w-4/5 rounded-full bg-slate-200" />
+              <div className="mt-1 h-1 w-3/5 rounded-full bg-slate-100" />
+            </div>
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[7px] leading-3 text-slate-500 sm:text-[8px]">
+            <span><b className="block text-[9px] text-slate-700">—</b>پست</span>
+            <span><b className="block text-[9px] text-slate-700">—</b>دنبال‌کننده</span>
+            <span><b className="block text-[9px] text-slate-700">—</b>دنبال‌شونده</span>
+          </div>
+          <div className="mt-2 grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-1 overflow-hidden rounded-md">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div
+                className={`rounded-[3px] ${stage === "قبل" ? (index % 2 ? "bg-[linear-gradient(145deg,#eeeaf8,#d9d4eb)]" : "bg-[linear-gradient(145deg,#e8eaf0,#cfd3df)]") : (index % 2 ? "bg-[linear-gradient(145deg,#ccefff,#92c6ef)]" : "bg-[linear-gradient(145deg,#c9f0e2,#74c6af)]")}`}
+                key={index}
+              />
+            ))}
+          </div>
+          <span className="mt-1 truncate text-center text-[8px] text-slate-400 sm:text-[9px]">
+            جای تصویر واقعی {stage}
+          </span>
+        </div>
+      )}
+      <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[var(--ink)] shadow-sm">
+        {stage}
+      </span>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="mx-auto w-[calc(100%-32px)] max-w-[1100px]">
@@ -230,19 +321,58 @@ export default function Home() {
           <p className={descriptionClassName}>
             فالوور جذب‌شده در ۴ پروژه اخیر، هر کدام در ۶۰ روز
           </p>
-          <div className="mt-6 grid grid-cols-4 gap-4 max-[800px]:grid-cols-2">
-            <div className="rounded-[18px] bg-white p-[18px]">
-              <b className="block text-[1.8rem]">۱۲۰ هزار</b>آموزش هوش مصنوعی
-            </div>
-            <div className="rounded-[18px] bg-white p-[18px]">
-              <b className="block text-[1.8rem]">۷۰ هزار</b>آموزش اینستاگرام
-            </div>
-            <div className="rounded-[18px] bg-white p-[18px]">
-              <b className="block text-[1.8rem]">۲۷ هزار</b>پزشکی
-            </div>
-            <div className="rounded-[18px] bg-white p-[18px]">
-              <b className="block text-[1.8rem]">۵ هزار</b>طلا و جواهر
-            </div>
+          <div className="mt-8 grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
+            {growthProjects.map((project) => (
+              <article
+                className="rounded-[24px] bg-white/75 p-2.5 shadow-[0_12px_30px_rgba(27,36,64,.08)] sm:p-3"
+                key={project.title}
+              >
+                <div
+                  className={`relative overflow-hidden rounded-[19px] p-3 sm:p-4 ${project.theme}`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-8 -top-8 size-36 rounded-full bg-white/10 blur-2xl"
+                  />
+                  <div className="relative mb-3 flex items-start justify-between gap-2 text-white">
+                    <div className="min-w-0">
+                      <h3 className="truncate text-sm font-bold sm:text-base">
+                        {project.title}
+                      </h3>
+                      <p className="mt-0.5 text-[11px] text-white/85 sm:text-xs">
+                        مقایسه صفحه قبل و بعد
+                      </p>
+                    </div>
+                    <div className="shrink-0 rounded-[14px] bg-white/95 px-2.5 py-1 text-right text-[var(--ink)] sm:px-3">
+                      <b className="block text-sm sm:text-base">
+                        {project.followers}
+                      </b>
+                      <span className="block text-[9px] text-[var(--mute)] sm:text-[10px]">
+                        فالوور جذب‌شده
+                      </span>
+                    </div>
+                  </div>
+                  <div className="relative grid grid-cols-[minmax(0,1fr)_26px_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                    <ProjectPagePreview
+                      project={project.title}
+                      stage="قبل"
+                      src={project.beforeImage}
+                    />
+                    <span
+                      aria-label="تغییر از قبل به بعد"
+                      className="grid size-7 place-items-center rounded-full bg-white/95 text-lg font-black text-[var(--blue)] shadow-sm"
+                    >
+                      ←
+                    </span>
+                    <ProjectPagePreview
+                      project={project.title}
+                      stage="بعد"
+                      src={project.afterImage}
+                    />
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
