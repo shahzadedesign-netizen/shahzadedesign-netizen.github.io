@@ -13,7 +13,7 @@ const dataVideo = (filename: string) =>
     : "";
 
 const showreelVideo = dataVideo("showreel.mp4");
-const showreelPoster = dataImage("showreel.png");
+const showreelPoster = dataImage("showreel.webp");
 
 const buttonClassName =
   "inline-block rounded-full bg-[var(--blue)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]";
@@ -29,22 +29,22 @@ const descriptionClassName = "max-w-[60ch] text-[var(--mute)]";
 const videoProjects = [
   {
     src: dataVideo("v1.mp4"),
-    poster: dataImage("v1.png"),
+    poster: dataImage("v1.webp"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
     src: dataVideo("v2.mp4"),
-    poster: dataImage("v2.png"),
+    poster: dataImage("v2.webp"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
     src: dataVideo("v3.mp4"),
-    poster: dataImage("v3.png"),
+    poster: dataImage("v3.webp"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
     src: dataVideo("v4.mp4"),
-    poster: dataImage("v4.png"),
+    poster: dataImage("v4.webp"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
 ];
@@ -294,7 +294,7 @@ export default function Home() {
           <div className="mt-6 grid auto-rows-[220px] grid-cols-4 gap-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2">
             <div className="relative col-span-2 row-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--peach)]">
               <DataImage
-                filename="g1.png"
+                filename="g1.webp"
                 alt="نمونه طراحی ۱"
                 sizes="(max-width: 800px) 50vw, 550px"
               />
@@ -413,7 +413,7 @@ export default function Home() {
           id="about"
         >
           <div className="relative aspect-square w-full max-w-[200px] overflow-hidden rounded-full bg-[var(--peach)] min-[801px]:max-w-none">
-            <DataImage filename="me.jpg" alt="رضا دورقی" sizes="240px" />
+            <DataImage filename="me.webp" alt="رضا دورقی" sizes="240px" />
           </div>
           <div>
             <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
