@@ -11,11 +11,11 @@
 - `v1.webp` تا `v4.webp` — کاور ویدیوهای تدوین (در حال حاضر موجودند)
 - `g1.webp` — نمونه‌کار اول گالری (در حال حاضر موجود است)
 - `me.webp` — تصویر بخش معرفی (در حال حاضر موجود است)
-- `g2.jpg` تا `g6.jpg` — بقیه نمونه‌کارهای گالری
-- `ai-before.jpg` و `ai-after.jpg` — پروژه آموزش هوش مصنوعی
-- `instagram-before.jpg` و `instagram-after.jpg` — پروژه آموزش اینستاگرام
-- `medical-before.jpg` و `medical-after.jpg` — پروژه پزشکی
-- `jewelry-before.jpg` و `jewelry-after.jpg` — پروژه طلا و جواهر
+- `g2.jpg` تا `g6.jpg` — بقیه نمونه‌کارهای گالری (هنوز در پوشه نیستند)
+- `ai-before.webp` و `ai-after.webp` — پروژه آموزش هوش مصنوعی (در حال حاضر موجودند)
+- `instagram-before.webp` و `instagram-after.webp` — پروژه آموزش اینستاگرام (در حال حاضر موجودند)
+- `medical-before.webp` و `medical-after.webp` — پروژه پزشکی (در حال حاضر موجودند)
+- `jewelry-before.webp` و `jewelry-after.webp` — پروژه طلا و جواهر (در حال حاضر موجودند)
 
 اسم فایل‌ها و پسوندها را دقیق نگه دار؛ مسیرها روی GitHub به بزرگی و کوچکی حروف حساس‌اند. بعد از اضافه‌کردن فایل‌های جدید، برای نمایش آنلاین باید تغییرات را به GitHub پوش کرد.
 
