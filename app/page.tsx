@@ -1,4 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Image from "next/image";
+
+const dataImage = (filename: string) =>
+  existsSync(join(process.cwd(), "public", "data", "images", filename))
+    ? `/data/images/${filename}`
+    : "";
 
 const buttonClassName =
   "inline-block rounded-full bg-[var(--blue)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]";
@@ -13,23 +20,23 @@ const descriptionClassName = "max-w-[60ch] text-[var(--mute)]";
 
 const videoProjects = [
   {
-    src: "/videos/v1.mp4",
-    poster: "/images/v1.jpg",
+    src: "/data/videos/v1.mp4",
+    poster: "/data/images/v1.jpg",
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/videos/v2.mp4",
-    poster: "/images/v2.jpg",
+    src: "/data/videos/v2.mp4",
+    poster: "/data/images/v2.jpg",
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/videos/v3.mp4",
-    poster: "/images/v3.jpg",
+    src: "/data/videos/v3.mp4",
+    poster: "/data/images/v3.jpg",
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/videos/v4.mp4",
-    poster: "/images/v4.jpg",
+    src: "/data/videos/v4.mp4",
+    poster: "/data/images/v4.jpg",
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
 ];
@@ -39,29 +46,29 @@ const growthProjects = [
     title: "آموزش هوش مصنوعی",
     followers: "۱۲۰ هزار",
     theme: "bg-[linear-gradient(135deg,#7141c8,#ba54cc)]",
-    beforeImage: "",
-    afterImage: "",
+    beforeImage: dataImage("ai-before.jpg"),
+    afterImage: dataImage("ai-after.jpg"),
   },
   {
     title: "آموزش اینستاگرام",
     followers: "۷۰ هزار",
     theme: "bg-[linear-gradient(135deg,#197aa8,#55c9bd)]",
-    beforeImage: "",
-    afterImage: "",
+    beforeImage: dataImage("instagram-before.jpg"),
+    afterImage: dataImage("instagram-after.jpg"),
   },
   {
     title: "پزشکی",
     followers: "۲۷ هزار",
     theme: "bg-[linear-gradient(135deg,#db7758,#f2b467)]",
-    beforeImage: "",
-    afterImage: "",
+    beforeImage: dataImage("medical-before.jpg"),
+    afterImage: dataImage("medical-after.jpg"),
   },
   {
     title: "طلا و جواهر",
     followers: "۵ هزار",
     theme: "bg-[linear-gradient(135deg,#4c5aa7,#8b82df)]",
-    beforeImage: "",
-    afterImage: "",
+    beforeImage: dataImage("jewelry-before.jpg"),
+    afterImage: dataImage("jewelry-after.jpg"),
   },
 ];
 
@@ -163,8 +170,8 @@ export default function Home() {
             controls
             playsInline
             preload="none"
-            poster="/images/showreel.jpg"
-            src="/videos/showreel.mp4"
+            poster="/data/images/showreel.jpg"
+            src="/data/videos/showreel.mp4"
             aria-label="شوریل"
           />
         </div>
@@ -239,7 +246,7 @@ export default function Home() {
             <div className="relative col-span-2 row-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--peach)]">
               <Image
                 className="object-cover"
-                src="/images/g1.jpg"
+                src="/data/images/g1.jpg"
                 alt="نمونه طراحی ۱"
                 fill
                 sizes="(max-width: 800px) 50vw, 550px"
@@ -250,7 +257,7 @@ export default function Home() {
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <Image
                 className="object-cover"
-                src="/images/g2.jpg"
+                src="/data/images/g2.jpg"
                 alt="نمونه طراحی ۲"
                 fill
                 sizes="(max-width: 800px) 50vw, 275px"
@@ -261,7 +268,7 @@ export default function Home() {
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <Image
                 className="object-cover"
-                src="/images/g3.jpg"
+                src="/data/images/g3.jpg"
                 alt="نمونه طراحی ۳"
                 fill
                 sizes="(max-width: 800px) 50vw, 275px"
@@ -272,7 +279,7 @@ export default function Home() {
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <Image
                 className="object-cover"
-                src="/images/g4.jpg"
+                src="/data/images/g4.jpg"
                 alt="نمونه طراحی ۴"
                 fill
                 sizes="(max-width: 800px) 50vw, 275px"
@@ -283,7 +290,7 @@ export default function Home() {
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <Image
                 className="object-cover"
-                src="/images/g5.jpg"
+                src="/data/images/g5.jpg"
                 alt="نمونه طراحی ۵"
                 fill
                 sizes="(max-width: 800px) 50vw, 275px"
@@ -294,7 +301,7 @@ export default function Home() {
             <div className="relative col-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--lilac)]">
               <Image
                 className="object-cover"
-                src="/images/g6.jpg"
+                src="/data/images/g6.jpg"
                 alt="نمونه طراحی ۶"
                 fill
                 sizes="(max-width: 800px) 100vw, 550px"
@@ -383,7 +390,7 @@ export default function Home() {
           <div className="relative aspect-square w-full max-w-[200px] overflow-hidden rounded-full bg-[var(--peach)] min-[801px]:max-w-none">
             <Image
               className="object-cover"
-              src="/images/me.jpg"
+              src="/data/images/me.jpg"
               alt="رضا دورقی"
               fill
               sizes="240px"
