@@ -7,6 +7,14 @@ const dataImage = (filename: string) =>
     ? `/data/images/${filename}`
     : "";
 
+const dataVideo = (filename: string) =>
+  existsSync(join(process.cwd(), "public", "data", "videos", filename))
+    ? `/data/videos/${filename}`
+    : "";
+
+const showreelVideo = dataVideo("showreel.mp4");
+const showreelPoster = dataImage("showreel.png");
+
 const buttonClassName =
   "inline-block rounded-full bg-[var(--blue)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]";
 
@@ -20,26 +28,52 @@ const descriptionClassName = "max-w-[60ch] text-[var(--mute)]";
 
 const videoProjects = [
   {
-    src: "/data/videos/v1.mp4",
-    poster: "/data/images/v1.jpg",
+    src: dataVideo("v1.mp4"),
+    poster: dataImage("v1.png"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/data/videos/v2.mp4",
-    poster: "/data/images/v2.jpg",
+    src: dataVideo("v2.mp4"),
+    poster: dataImage("v2.png"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/data/videos/v3.mp4",
-    poster: "/data/images/v3.jpg",
+    src: dataVideo("v3.mp4"),
+    poster: dataImage("v3.png"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
   {
-    src: "/data/videos/v4.mp4",
-    poster: "/data/images/v4.jpg",
+    src: dataVideo("v4.mp4"),
+    poster: dataImage("v4.png"),
     description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
   },
 ];
+
+function DataImage({
+  filename,
+  alt,
+  sizes,
+}: {
+  filename: string;
+  alt: string;
+  sizes: string;
+}) {
+  const src = dataImage(filename);
+
+  if (!src) return null;
+
+  return (
+    <Image
+      className="object-cover"
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      loading="lazy"
+      unoptimized
+    />
+  );
+}
 
 const growthProjects = [
   {
@@ -165,15 +199,30 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <video
-            className={screenClassName}
-            controls
-            playsInline
-            preload="none"
-            poster="/data/images/showreel.jpg"
-            src="/data/videos/showreel.mp4"
-            aria-label="شوریل"
-          />
+          {showreelVideo ? (
+            <video
+              className={screenClassName}
+              controls
+              playsInline
+              preload="none"
+              poster={showreelPoster || undefined}
+              src={showreelVideo}
+              aria-label="شوریل"
+            />
+          ) : showreelPoster ? (
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-[var(--ink)]">
+              <Image
+                className="object-contain"
+                src={showreelPoster}
+                alt="کاور ویدیوی اصلی"
+                fill
+                sizes="(max-width: 800px) 100vw, 550px"
+                unoptimized
+              />
+            </div>
+          ) : (
+            <div className={screenClassName} aria-hidden="true" />
+          )}
         </div>
 
         <nav
@@ -244,69 +293,45 @@ export default function Home() {
           </p>
           <div className="mt-6 grid auto-rows-[220px] grid-cols-4 gap-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2">
             <div className="relative col-span-2 row-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--peach)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g1.jpg"
+              <DataImage
+                filename="g1.png"
                 alt="نمونه طراحی ۱"
-                fill
                 sizes="(max-width: 800px) 50vw, 550px"
-                loading="lazy"
-                unoptimized
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g2.jpg"
+              <DataImage
+                filename="g2.jpg"
                 alt="نمونه طراحی ۲"
-                fill
                 sizes="(max-width: 800px) 50vw, 275px"
-                loading="lazy"
-                unoptimized
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g3.jpg"
+              <DataImage
+                filename="g3.jpg"
                 alt="نمونه طراحی ۳"
-                fill
                 sizes="(max-width: 800px) 50vw, 275px"
-                loading="lazy"
-                unoptimized
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g4.jpg"
+              <DataImage
+                filename="g4.jpg"
                 alt="نمونه طراحی ۴"
-                fill
                 sizes="(max-width: 800px) 50vw, 275px"
-                loading="lazy"
-                unoptimized
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g5.jpg"
+              <DataImage
+                filename="g5.jpg"
                 alt="نمونه طراحی ۵"
-                fill
                 sizes="(max-width: 800px) 50vw, 275px"
-                loading="lazy"
-                unoptimized
               />
             </div>
             <div className="relative col-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--lilac)]">
-              <Image
-                className="object-cover"
-                src="/data/images/g6.jpg"
+              <DataImage
+                filename="g6.jpg"
                 alt="نمونه طراحی ۶"
-                fill
                 sizes="(max-width: 800px) 100vw, 550px"
-                loading="lazy"
-                unoptimized
               />
             </div>
           </div>
@@ -388,14 +413,7 @@ export default function Home() {
           id="about"
         >
           <div className="relative aspect-square w-full max-w-[200px] overflow-hidden rounded-full bg-[var(--peach)] min-[801px]:max-w-none">
-            <Image
-              className="object-cover"
-              src="/data/images/me.jpg"
-              alt="رضا دورقی"
-              fill
-              sizes="240px"
-              unoptimized
-            />
+            <DataImage filename="me.jpg" alt="رضا دورقی" sizes="240px" />
           </div>
           <div>
             <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
