@@ -92,13 +92,13 @@ export default function BeforeAfterCarousel({
           <div className="relative mb-6 flex items-start justify-between gap-3 text-white sm:mb-8">
             <div className="min-w-0">
               <span className="mb-1 inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold sm:text-xs">
-                نتیجهٔ واقعی پروژه
+                نتیجهٔ ثبت‌شده
               </span>
               <h3 className="text-lg font-black leading-8 sm:text-2xl">
                 {project.title}
               </h3>
               <p className="mt-1 text-xs text-white/85 sm:text-sm">
-                مقایسهٔ صفحهٔ پیج، قبل و بعد از همکاری
+                نمای پیج در شروع و پایان همکاری
               </p>
             </div>
             <div className="shrink-0 rounded-[16px] bg-white px-3 py-2 text-right text-[var(--ink)] shadow-sm sm:px-5 sm:py-3">
@@ -106,7 +106,7 @@ export default function BeforeAfterCarousel({
                 {project.followers}
               </b>
               <span className="text-[10px] text-[var(--mute)] sm:text-xs">
-                فالوور جذب‌شده
+                افزایش دنبال‌کننده
               </span>
             </div>
           </div>
@@ -227,7 +227,7 @@ function ProjectPage({
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
-            تصویر صفحهٔ {stage} هنوز اضافه نشده
+            تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.
           </div>
         )}
         <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[var(--ink)] shadow-[0_4px_14px_rgba(27,36,64,.16)]">

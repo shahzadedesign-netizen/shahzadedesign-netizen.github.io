@@ -31,22 +31,30 @@ const videoProjects = [
   {
     src: dataVideo("v1.mp4"),
     poster: dataImage("v1.webp"),
-    description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
+    label: "ریلز آموزشی با حضور مدرس و نکته‌های تصویری",
+    description:
+      "فرمت اجرا: ریلز آموزشی کوتاه. نکته‌ها هم‌زمان با توضیح مدرس روی تصویر می‌آیند تا پیام ویدیو سریع و روشن منتقل شود.",
   },
   {
     src: dataVideo("v2.mp4"),
     poster: dataImage("v2.webp"),
-    description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
+    label: "ریلز آموزشی حسابداری با نمودار و توضیح کارشناس",
+    description:
+      "فرمت اجرا: محتوای آموزشی حسابداری. تصویر کارشناس، نمودار و نوشته‌های کلیدی کنار هم قرار گرفته‌اند تا موضوع ساده‌تر دنبال شود.",
   },
   {
     src: dataVideo("v3.mp4"),
     poster: dataImage("v3.webp"),
-    description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
+    label: "ویدیوی گفت‌وگومحور دونفره",
+    description:
+      "فرمت اجرا: گفت‌وگوی دونفره برای شبکه‌های اجتماعی. تدوین روی رفت‌وبرگشت گفتگو و واکنش‌ها تمرکز دارد تا مسیر بحث پیوسته بماند.",
   },
   {
     src: dataVideo("v4.mp4"),
     poster: dataImage("v4.webp"),
-    description: "ایده، مراحل ساخت و روند تدوین این ویدیو را اینجا توضیح بدهید.",
+    label: "ریلز گفتاری با حضور کارشناس",
+    description:
+      "فرمت اجرا: ریلز گفتاری و عمودی. قاب‌بندی نزدیک و نوشته‌های روی تصویر، توجه را روی صحبت گوینده و نکته‌های اصلی نگه می‌دارند.",
   },
 ];
 
@@ -113,7 +121,7 @@ export default function Home() {
       <header className="flex items-center justify-between py-5">
         <strong>رضا دورقی</strong>
         <a className={buttonClassName} href="#contact">
-          تماس با من
+          گفت‌وگو دربارهٔ پروژه
         </a>
       </header>
 
@@ -121,12 +129,12 @@ export default function Home() {
         <div className="grid grid-cols-[1fr_1.15fr] items-center gap-10 py-10 max-[800px]:grid-cols-1">
           <div>
             <h1 className="text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.35]">
-              تدوینگر
-              <br />و طراح گرافیک
+              تدوین و طراحی هدفمند
+              <br />برای برند شما
             </h1>
             <p className={`${descriptionClassName} my-4 mb-6 text-[1.15rem]`}>
-              ویدیوهایی که دیده می‌شن و طرح‌هایی که تو ذهن می‌مونن؛ برای پیج و
-              برند شما.
+              ریلز، ویدیوهای تبلیغاتی و طراحی گرافیک را متناسب با پیام، مخاطب و
+              هویت برندتان آماده می‌کنم.
             </p>
             <div className="flex flex-wrap gap-3">
               <a className={buttonClassName} href="#videos">
@@ -136,7 +144,7 @@ export default function Home() {
                 className="inline-block rounded-full bg-[var(--sky)] px-6 py-[10px] font-semibold text-[var(--ink)] focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]"
                 href="#contact"
               >
-                سفارش پروژه
+                ثبت درخواست همکاری
               </a>
             </div>
           </div>
@@ -148,14 +156,14 @@ export default function Home() {
               preload="none"
               poster={showreelPoster || undefined}
               src={showreelVideo}
-              aria-label="شوریل"
+              aria-label="ویدیوی معرفی نمونه‌کارها"
             />
           ) : showreelPoster ? (
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-[var(--ink)]">
               <Image
                 className="object-contain"
                 src={showreelPoster}
-                alt="کاور ویدیوی اصلی"
+                alt="کاور ویدیوی معرفی نمونه‌کارهای رضا دورقی"
                 fill
                 sizes="(max-width: 800px) 100vw, 550px"
                 unoptimized
@@ -186,7 +194,7 @@ export default function Home() {
             className="rounded-xl bg-[var(--mint)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
             href="#growth"
           >
-            رشد پیج
+            رشد پیج‌ها
           </a>
           <a
             className="rounded-xl bg-[var(--sky)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
@@ -198,10 +206,11 @@ export default function Home() {
 
         <section className="scroll-mt-3 py-14" id="videos">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-            تدوین ویدیو
+            تدوین ویدیو برای شبکه‌های اجتماعی
           </h2>
           <p className={descriptionClassName}>
-            ریلز، تبلیغاتی و آموزشی؛ با ریتمی که مخاطب رو تا آخر نگه می‌داره.
+            از محتوای آموزشی تا ویدیوهای تبلیغاتی؛ با شروع روشن، ریتم مناسب و
+            انتقال واضح پیام.
           </p>
           <div className="mt-6 grid grid-cols-4 gap-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:snap-mandatory max-[800px]:overflow-x-auto">
             {videoProjects.map((video) => (
@@ -216,6 +225,7 @@ export default function Home() {
                   preload="none"
                   poster={video.poster}
                   src={video.src}
+                  aria-label={video.label}
                 />
                 <p className="mt-3 max-w-[220px] text-sm leading-7 text-[var(--mute)]">
                   {video.description}
@@ -227,51 +237,52 @@ export default function Home() {
 
         <section className="scroll-mt-3 py-14" id="design">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-            طراحی گرافیک
+            طراحی گرافیک برای هویت یکپارچهٔ برند
           </h2>
           <p className={descriptionClassName}>
-            از پست و استوری تا طرح تبلیغاتی، هماهنگ با هویت برند شما.
+            از پست و استوری تا محتوای تبلیغاتی؛ طراحی‌هایی هماهنگ با هویت و پیام
+            برندتان.
           </p>
           <div className="mt-6 grid auto-rows-[220px] grid-cols-4 gap-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2">
             <div className="relative col-span-2 row-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--peach)]">
               <DataImage
                 filename="g1.webp"
-                alt="نمونه طراحی ۱"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول"
                 sizes="(max-width: 800px) 50vw, 550px"
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <DataImage
                 filename="g2.jpg"
-                alt="نمونه طراحی ۲"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش دوم"
                 sizes="(max-width: 800px) 50vw, 275px"
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <DataImage
                 filename="g3.jpg"
-                alt="نمونه طراحی ۳"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش سوم"
                 sizes="(max-width: 800px) 50vw, 275px"
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <DataImage
                 filename="g4.jpg"
-                alt="نمونه طراحی ۴"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش چهارم"
                 sizes="(max-width: 800px) 50vw, 275px"
               />
             </div>
             <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
               <DataImage
                 filename="g5.jpg"
-                alt="نمونه طراحی ۵"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش پنجم"
                 sizes="(max-width: 800px) 50vw, 275px"
               />
             </div>
             <div className="relative col-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--lilac)]">
               <DataImage
                 filename="g6.jpg"
-                alt="نمونه طراحی ۶"
+                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش ششم"
                 sizes="(max-width: 800px) 100vw, 550px"
               />
             </div>
@@ -283,16 +294,17 @@ export default function Home() {
           id="growth"
         >
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-            می‌خواید پیجتون هم رشد کنه؟
+            نتیجهٔ رشد ۴ پیج در ۶۰ روز
           </h2>
           <p className={descriptionClassName}>
-            استراتژی، سناریو و محتوا رو متناسب با هدف پیج شما می‌چینم.
+            برای هر پیج، مسیر محتوا متناسب با حوزه و مخاطبان همان کسب‌وکار
+            برنامه‌ریزی شد.
           </p>
           <div className="text-[clamp(3rem,10vw,6rem)] font-black leading-[1.4] text-[var(--blue)]">
             ۲۲۲ هزار
           </div>
           <p className={descriptionClassName}>
-            فالوور جذب‌شده در ۴ پروژه اخیر، هر کدام در ۶۰ روز
+            مجموع افزایش دنبال‌کنندگان در چهار پروژهٔ اخیر، طی ۶۰ روز
           </p>
           <BeforeAfterCarousel projects={growthProjects} />
         </section>
@@ -306,12 +318,12 @@ export default function Home() {
           </div>
           <div>
             <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-              من رضا هستم
+              رضا دورقی | تدوینگر و طراح گرافیک
             </h2>
             <p className={descriptionClassName}>
-              بیش از ۷ سال در تولید محتوای بصری کار کرده‌ام. تدوین، طراحی و
-              استراتژی محتوا رو کنار هم انجام می‌دم تا لازم نباشه بین چند نفر
-              هماهنگی کنید.
+              بیش از ۷ سال است در تولید محتوای بصری فعالیت می‌کنم. تدوین، طراحی
+              گرافیک و برنامه‌ریزی محتوا را کنار هم پیش می‌برم تا خروجی نهایی با
+              هویت برند هماهنگ باشد و پیام روشنی برای مخاطب داشته باشد.
             </p>
             <div className="mt-5 flex flex-wrap justify-end gap-2 [direction:ltr]">
               <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
@@ -341,20 +353,21 @@ export default function Home() {
           id="contact"
         >
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-            پروژه‌تون رو برام بفرستید
+            برای پروژهٔ بعدی‌تان آماده‌اید؟
           </h2>
           <p className={`${descriptionClassName} mx-auto mb-6`}>
-            بگید چی لازم دارید: تدوین، طراحی یا رشد پیج.
+            جزئیات پروژه و هدفتان را بفرستید تا دربارهٔ مسیر مناسب همکاری صحبت
+            کنیم.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a className={buttonClassName} href="https://t.me/reezinsta">
-              پیام در تلگرام
+              شروع گفت‌وگو در تلگرام
             </a>
             <a className={buttonClassName} href="tel:+989016652526">
-              تماس تلفنی
+              تماس با رضا
             </a>
             <a className={buttonClassName} href="https://instagram.com/reezinsta">
-              اینستاگرام
+              دیدن صفحهٔ اینستاگرام
             </a>
           </div>
         </section>

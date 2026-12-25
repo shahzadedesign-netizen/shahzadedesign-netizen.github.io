@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "رضا دورقی | تدوینگر و طراح گرافیک",
-  description: "تدوین ویدیو، طراحی گرافیک و رشد پیج اینستاگرام",
+  title: "رضا دورقی | تدوین ویدیو، طراحی گرافیک و رشد اینستاگرام",
+  description:
+    "تدوین ریلز و ویدیوهای تبلیغاتی، طراحی گرافیک و برنامه‌ریزی محتوای اینستاگرام. نمونه‌کارها و نتایج پروژه‌ها را ببینید.",
 };
 
 export default function RootLayout({
