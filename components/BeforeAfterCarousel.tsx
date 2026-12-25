@@ -225,7 +225,7 @@ function ProjectPage({
           {src ? (
             <Image
               alt=""
-              className="object-contain"
+              className="object-contain object-[center_15%]"
               fill
               sizes="(max-width: 700px) min(90vw, 330px), (max-width: 1100px) 38vw, 330px"
               src={src}
