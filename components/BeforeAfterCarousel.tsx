@@ -223,14 +223,16 @@ function ProjectPage({
       >
         <div className="relative size-full bg-white">
           {src ? (
-            <Image
-              alt=""
-              className="object-contain object-[center_15%]"
-              fill
-              sizes="(max-width: 700px) min(90vw, 330px), (max-width: 1100px) 38vw, 330px"
-              src={src}
-              unoptimized
-            />
+            <div className="absolute inset-x-0 bottom-0 top-16">
+              <Image
+                alt=""
+                className="object-contain"
+                fill
+                sizes="(max-width: 700px) min(90vw, 330px), (max-width: 1100px) 38vw, 330px"
+                src={src}
+                unoptimized
+              />
+            </div>
           ) : (
             <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
               تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.
