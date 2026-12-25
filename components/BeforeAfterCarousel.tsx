@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Iphone } from "./ui/iphone";
 
 export type BeforeAfterProject = {
   title: string;
@@ -214,30 +215,32 @@ function ProjectPage({
   src: string;
 }) {
   return (
-    <figure className="relative mx-auto w-full max-w-[390px] rounded-[24px] border-[6px] border-[#171b2a] bg-[#171b2a] p-1 shadow-[0_22px_48px_rgba(27,36,64,.3)] sm:rounded-[28px] sm:p-1.5">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-white sm:rounded-[20px]">
-        {src ? (
-          <Image
-            alt={`صفحهٔ ${project} ${stage} از پروژه`}
-            className="object-cover"
-            fill
-            sizes="(max-width: 700px) min(90vw, 390px), (max-width: 1100px) 40vw, 390px"
-            src={src}
-            unoptimized
-          />
-        ) : (
-          <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
-            تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.
-          </div>
-        )}
-        <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[var(--ink)] shadow-[0_4px_14px_rgba(27,36,64,.16)]">
-          {stage}
-        </span>
-      </div>
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-[2px] h-[3px] w-8 -translate-x-1/2 rounded-full bg-white/70"
-      />
+    <figure className="relative mx-auto w-full max-w-[330px]">
+      <Iphone
+        aria-label={`صفحهٔ ${project} در مرحلهٔ ${stage}`}
+        className="drop-shadow-[0_18px_28px_rgba(27,36,64,.28)]"
+        role="img"
+      >
+        <div className="relative size-full bg-white">
+          {src ? (
+            <Image
+              alt=""
+              className="object-contain"
+              fill
+              sizes="(max-width: 700px) min(90vw, 330px), (max-width: 1100px) 38vw, 330px"
+              src={src}
+              unoptimized
+            />
+          ) : (
+            <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
+              تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.
+            </div>
+          )}
+          <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[var(--ink)] shadow-[0_4px_14px_rgba(27,36,64,.16)]">
+            {stage}
+          </span>
+        </div>
+      </Iphone>
     </figure>
   );
 }
