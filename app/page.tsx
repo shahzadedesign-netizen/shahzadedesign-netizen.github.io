@@ -3,6 +3,7 @@ import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
 import LanguageSwitcher from "../components/LanguageSwitcher";
+import ResponsiveVideo from "../components/ResponsiveVideo";
 import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
@@ -22,10 +23,7 @@ const buttonClassName =
   "inline-block rounded-full bg-[var(--blue)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]";
 
 const screenClassName =
-  "block aspect-[16/9] w-full rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))] object-cover";
-
-const reelClassName =
-  "block aspect-[9/16] w-full max-w-[220px] rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))] object-cover";
+  "bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]";
 
 const descriptionClassName = "max-w-[60ch] text-[var(--mute)]";
 
@@ -152,14 +150,12 @@ export default function Home() {
             </div>
           </div>
           {showreelVideo ? (
-            <video
+            <ResponsiveVideo
               className={screenClassName}
-              controls
-              playsInline
-              preload="none"
+              label="ویدیوی معرفی نمونه‌کارها"
+              orientation="landscape"
               poster={showreelPoster || undefined}
               src={showreelVideo}
-              aria-label="ویدیوی معرفی نمونه‌کارها"
             />
           ) : showreelPoster ? (
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-[var(--ink)]">
@@ -227,14 +223,11 @@ export default function Home() {
                 className="flex min-w-0 flex-col items-center max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start"
                 key={video.src}
               >
-                <video
-                  className={reelClassName}
-                  controls
-                  playsInline
-                  preload="none"
+                <ResponsiveVideo
+                  className="max-w-[220px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]"
+                  label={video.label}
                   poster={video.poster}
                   src={video.src}
-                  aria-label={video.label}
                 />
                 <p className="mt-3 max-w-[220px] text-sm leading-7 text-[var(--mute)]">
                   {video.description}

@@ -1,0 +1,27 @@
+.video {
+  display: block;
+  background-color: #050609;
+  object-fit: contain;
+}
+
+.video:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  background: #050609;
+  object-fit: contain !important;
+}
+
+.video:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  background: #050609;
+  object-fit: contain !important;
+}
