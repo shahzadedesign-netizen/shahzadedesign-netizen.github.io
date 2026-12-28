@@ -5,9 +5,22 @@ import "./globals.css";
 const googleAnalyticsId = "G-D4BZMN04ZF";
 
 export const metadata: Metadata = {
-  title: "رضا دورقی | تدوین ویدیو، طراحی گرافیک و رشد اینستاگرام",
+  metadataBase: new URL("https://shahzadedesign-netizen.github.io"),
+  title: "تدوین ریلز و ویدیوی تبلیغاتی اینستاگرام | رضا دورقی",
   description:
-    "تدوین ریلز و ویدیوهای تبلیغاتی، طراحی گرافیک و برنامه‌ریزی محتوای اینستاگرام. نمونه‌کارها و نتایج پروژه‌ها را ببینید.",
+    "تدوین ریلز اینستاگرام و ویدیوهای تبلیغاتی و آموزشی؛ از ایده و سناریو تا تدوین و طراحی. نمونه‌کارها و نتایج پروژه‌های رضا دورقی را ببینید.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    siteName: "رضا دورقی",
+    title: "تدوین ریلز و ویدیوی تبلیغاتی اینستاگرام | رضا دورقی",
+    description:
+      "نمونه‌کارهای تدوین ریلز، ویدیوهای تبلیغاتی و محتوای آموزشی را ببینید.",
+    url: "/",
+  },
 };
 
 export default function RootLayout({

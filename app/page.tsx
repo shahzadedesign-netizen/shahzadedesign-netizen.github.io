@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
+import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
   existsSync(join(process.cwd(), "public", "data", "images", filename))
@@ -129,12 +130,12 @@ export default function Home() {
         <div className="grid grid-cols-[1fr_1.15fr] items-center gap-10 py-10 max-[800px]:grid-cols-1">
           <div>
             <h1 className="text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.35]">
-              تدوین و طراحی هدفمند
-              <br />برای برند شما
+              تدوین ریلز و ویدیوی تبلیغاتی
+              <br />برای اینستاگرام
             </h1>
             <p className={`${descriptionClassName} my-4 mb-6 text-[1.15rem]`}>
-              ریلز، ویدیوهای تبلیغاتی و طراحی گرافیک را متناسب با پیام، مخاطب و
-              هویت برندتان آماده می‌کنم.
+              از ایده و سناریو تا تدوین و طراحی؛ ویدیوهایی متناسب با مخاطب و
+              هدف کسب‌وکار شما.
             </p>
             <div className="flex flex-wrap gap-3">
               <a className={buttonClassName} href="#videos">
@@ -175,7 +176,7 @@ export default function Home() {
         </div>
 
         <nav
-          className="my-2 mb-10 grid grid-cols-[3fr_3fr_2fr_2fr] gap-[6px] max-[800px]:grid-cols-2"
+          className="my-2 mb-10 grid grid-cols-5 gap-[6px] max-[800px]:grid-cols-2"
           aria-label="بخش‌های صفحه"
         >
           <a
@@ -202,11 +203,17 @@ export default function Home() {
           >
             درباره من
           </a>
+          <a
+            className="rounded-xl bg-[var(--peach)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
+            href="/blog/"
+          >
+            مطالب کاربردی
+          </a>
         </nav>
 
         <section className="scroll-mt-3 py-14" id="videos">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
-            تدوین ویدیو برای شبکه‌های اجتماعی
+            تدوین ریلز و ویدیو برای شبکه‌های اجتماعی
           </h2>
           <p className={descriptionClassName}>
             از محتوای آموزشی تا ویدیوهای تبلیغاتی؛ با شروع روشن، ریتم مناسب و
@@ -286,6 +293,49 @@ export default function Home() {
                 sizes="(max-width: 800px) 100vw, 550px"
               />
             </div>
+          </div>
+        </section>
+
+        <section className="py-14" id="blog">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
+                راهنمای تولید محتوای ویدیویی
+              </h2>
+              <p className={descriptionClassName}>
+                نکته‌ها و تجربه‌های کاربردی برای انتخاب فرمت ریلز و برنامه‌ریزی
+                محتوای پیج.
+              </p>
+            </div>
+            <a
+              className="font-semibold text-[var(--blue)] underline underline-offset-4"
+              href="/blog/"
+            >
+              همهٔ مطالب
+            </a>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
+            {blogArticles.map((article) => (
+              <article
+                className="rounded-[22px] border border-[var(--lilac)] bg-white p-6"
+                key={article.href}
+              >
+                <h3 className="mb-2 text-xl font-black leading-8">
+                  <a className="hover:text-[var(--blue)]" href={article.href}>
+                    {article.title}
+                  </a>
+                </h3>
+                <p className={`${descriptionClassName} mb-4`}>
+                  {article.description}
+                </p>
+                <a
+                  className="font-semibold text-[var(--blue)] underline underline-offset-4"
+                  href={article.href}
+                >
+                  خواندن مطلب
+                </a>
+              </article>
+            ))}
           </div>
         </section>
 
