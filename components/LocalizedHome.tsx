@@ -23,8 +23,7 @@ function MediaImage({ filename, alt }: { filename: string; alt: string }) {
 export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
   const copy = localizedCopy[locale];
   const direction = locale === "ar" ? "rtl" : "ltr";
-  const showreel = video("showreel.mp4");
-  const showreelPoster = image("showreel.webp");
+  const banner = image(locale === "en" ? "showreelen.png" : "showreelar.png");
   const projects = [
     { title: copy.projectTitles[0], followers: locale === "ar" ? "١٢٠ ألفاً" : "120K", theme: "bg-[linear-gradient(135deg,#7141c8,#ba54cc)]", beforeImage: image("ai-before.webp"), afterImage: image("ai-after.webp") },
     { title: copy.projectTitles[1], followers: locale === "ar" ? "٧٠ ألفاً" : "70K", theme: "bg-[linear-gradient(135deg,#197aa8,#55c9bd)]", beforeImage: image("instagram-before.webp"), afterImage: image("instagram-after.webp") },
@@ -58,7 +57,20 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
               <a className="rounded-full bg-[var(--sky)] px-6 py-[10px] font-semibold" href="#contact">{copy.heroContact}</a>
             </div>
           </div>
-          {showreel ? <video aria-label={copy.heroTitle} className="aspect-video w-full rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))] object-cover" controls playsInline poster={showreelPoster || undefined} preload="none" src={showreel} /> : <div className="aspect-video w-full rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]" />}
+          {banner ? (
+            <div className="relative aspect-video w-full overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]">
+              <Image
+                alt={copy.heroTitle}
+                className="object-contain"
+                fill
+                sizes="(max-width: 800px) 100vw, 550px"
+                src={banner}
+                unoptimized
+              />
+            </div>
+          ) : (
+            <div className="aspect-video w-full rounded-[24px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]" />
+          )}
         </section>
 
         <nav aria-label={copy.name} className="my-2 mb-10 grid grid-cols-5 gap-[6px] max-[800px]:grid-cols-2">
