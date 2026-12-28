@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "تدوین ریلز اینستاگرام و ویدیوهای تبلیغاتی و آموزشی؛ از ایده و سناریو تا تدوین و طراحی. نمونه‌کارها و نتایج پروژه‌های رضا دورقی را ببینید.",
   alternates: {
     canonical: "/",
+    languages: { fa: "/", en: "/en/", ar: "/ar/" },
   },
   openGraph: {
     type: "website",

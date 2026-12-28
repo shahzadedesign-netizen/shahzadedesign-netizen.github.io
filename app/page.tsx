@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
@@ -121,9 +122,10 @@ export default function Home() {
     <div className="mx-auto w-[calc(100%-32px)] max-w-[1100px]">
       <header className="flex items-center justify-between py-5">
         <strong>رضا دورقی</strong>
-        <a className={buttonClassName} href="#contact">
-          گفت‌وگو دربارهٔ پروژه
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <LanguageSwitcher current="fa" />
+          <a className={buttonClassName} href="#contact">گفت‌وگو دربارهٔ پروژه</a>
+        </div>
       </header>
 
       <main>

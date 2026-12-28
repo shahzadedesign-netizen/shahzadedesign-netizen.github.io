@@ -5,7 +5,14 @@ export const metadata: Metadata = {
   title: "چطور فرمت مناسب ریلز را انتخاب کنیم؟ | رضا دورقی",
   description:
     "با توجه به هدف محتوا، بین آموزش با حضور متخصص، موشن‌گرافیک، روایت بلاگری و ویدیوی جذب مشتری انتخاب کنید.",
-  alternates: { canonical: "/blog/choosing-reels/" },
+  alternates: {
+    canonical: "/blog/choosing-reels/",
+    languages: {
+      fa: "/blog/choosing-reels/",
+      en: "/en/blog/choosing-reels/",
+      ar: "/ar/blog/choosing-reels/",
+    },
+  },
   openGraph: {
     type: "article",
     title: "چطور فرمت مناسب ریلز را برای کسب‌وکار انتخاب کنیم؟",
@@ -17,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function ChoosingReelsArticle() {
   return (
-    <BlogFrame>
+    <BlogFrame path="/blog/choosing-reels">
       <article className="pt-6">
         <p className="mb-2 font-semibold text-[var(--blue)]">راهنمای ریلز</p>
         <h1 className="mb-4 text-3xl font-black leading-[1.5] sm:text-4xl">

@@ -12,12 +12,50 @@ export type BeforeAfterProject = {
   afterImage: string;
 };
 
+export type BeforeAfterLabels = {
+  carouselLabel: string;
+  slideDescription: string;
+  slideRole: string;
+  result: string;
+  stageDescription: string;
+  followers: string;
+  before: string;
+  after: string;
+  previous: string;
+  next: string;
+  showProject: string;
+  pause: string;
+  resume: string;
+  emptyImage: string;
+};
+
+const defaultLabels: BeforeAfterLabels = {
+  carouselLabel: "نتایج پروژه‌ها",
+  slideDescription: "پروژهٔ {current} از {total}: {title}",
+  slideRole: "اسلاید",
+  result: "نتیجهٔ ثبت‌شده",
+  stageDescription: "نمای پیج در شروع و پایان همکاری",
+  followers: "افزایش دنبال‌کننده",
+  before: "قبل",
+  after: "بعد",
+  previous: "نمایش پروژهٔ قبلی",
+  next: "نمایش پروژهٔ بعدی",
+  showProject: "نمایش پروژهٔ {title}",
+  pause: "توقف نمایش خودکار",
+  resume: "ادامهٔ نمایش خودکار",
+  emptyImage: "تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.",
+};
+
 const slideDuration = 9000;
 
 export default function BeforeAfterCarousel({
   projects,
+  labels,
+  direction = "rtl",
 }: {
   projects: BeforeAfterProject[];
+  labels?: Partial<BeforeAfterLabels>;
+  direction?: "rtl" | "ltr";
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
@@ -25,6 +63,7 @@ export default function BeforeAfterCarousel({
   const [hasFocus, setHasFocus] = useState(false);
   const isAdvancing = autoPlay && !isHovered && !hasFocus;
   const project = projects[activeIndex];
+  const text = { ...defaultLabels, ...labels };
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
@@ -66,7 +105,8 @@ export default function BeforeAfterCarousel({
   return (
     <div
       className="mt-8"
-      dir="rtl"
+      aria-label={text.carouselLabel}
+      dir={direction}
       onBlur={handleBlur}
       onFocus={() => setHasFocus(true)}
       onMouseEnter={() => setIsHovered(true)}
@@ -75,8 +115,8 @@ export default function BeforeAfterCarousel({
     >
       <div className="rounded-[30px] bg-white/80 p-2.5 shadow-[0_18px_44px_rgba(27,36,64,.12)] sm:p-4">
         <article
-          aria-label={`پروژه ${activeIndex + 1} از ${projects.length}: ${project.title}`}
-          aria-roledescription="اسلاید"
+          aria-label={text.slideDescription.replace("{current}", String(activeIndex + 1)).replace("{total}", String(projects.length)).replace("{title}", project.title)}
+          aria-roledescription={text.slideRole}
           className={`case-showcase-slide relative overflow-hidden rounded-[24px] p-4 sm:p-7 md:p-8 ${project.theme}`}
           key={project.title}
           role="group"
@@ -93,13 +133,13 @@ export default function BeforeAfterCarousel({
           <div className="relative mb-6 flex items-start justify-between gap-3 text-white sm:mb-8">
             <div className="min-w-0">
               <span className="mb-1 inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold sm:text-xs">
-                نتیجهٔ ثبت‌شده
+                {text.result}
               </span>
               <h3 className="text-lg font-black leading-8 sm:text-2xl">
                 {project.title}
               </h3>
               <p className="mt-1 text-xs text-white/85 sm:text-sm">
-                نمای پیج در شروع و پایان همکاری
+                {text.stageDescription}
               </p>
             </div>
             <div className="shrink-0 rounded-[16px] bg-white px-3 py-2 text-right text-[var(--ink)] shadow-sm sm:px-5 sm:py-3">
@@ -107,15 +147,16 @@ export default function BeforeAfterCarousel({
                 {project.followers}
               </b>
               <span className="text-[10px] text-[var(--mute)] sm:text-xs">
-                افزایش دنبال‌کننده
+                {text.followers}
               </span>
             </div>
           </div>
 
           <div className="relative grid grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)] items-center gap-3 sm:gap-5 md:gap-8 max-[700px]:grid-cols-1">
             <ProjectPage
+              emptyImage={text.emptyImage}
               project={project.title}
-              stage="قبل"
+              stage={text.before}
               src={project.beforeImage}
             />
             <div
@@ -125,8 +166,9 @@ export default function BeforeAfterCarousel({
               ←
             </div>
             <ProjectPage
+              emptyImage={text.emptyImage}
               project={project.title}
-              stage="بعد"
+              stage={text.after}
               src={project.afterImage}
             />
           </div>
@@ -147,7 +189,7 @@ export default function BeforeAfterCarousel({
 
         <div className="flex items-center gap-2">
           <button
-            aria-label="نمایش پروژهٔ قبلی"
+            aria-label={text.previous}
             className="grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-white/80 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
             onClick={() => moveTo(-1)}
             type="button"
@@ -158,7 +200,7 @@ export default function BeforeAfterCarousel({
           <div className="flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-2">
             {projects.map((item, index) => (
               <button
-                aria-label={`نمایش پروژهٔ ${item.title}`}
+                aria-label={text.showProject.replace("{title}", item.title)}
                 aria-pressed={index === activeIndex}
                 className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none ${index === activeIndex ? "w-7 bg-[var(--blue)]" : "w-2.5 bg-[var(--ink)]/20 hover:bg-[var(--ink)]/40"}`}
                 key={item.title}
@@ -169,7 +211,7 @@ export default function BeforeAfterCarousel({
           </div>
 
           <button
-            aria-label="نمایش پروژهٔ بعدی"
+            aria-label={text.next}
             className="grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-white/80 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
             onClick={() => moveTo(1)}
             type="button"
@@ -179,7 +221,7 @@ export default function BeforeAfterCarousel({
 
           <button
             aria-label={
-              autoPlay ? "توقف نمایش خودکار" : "ادامهٔ نمایش خودکار"
+              autoPlay ? text.pause : text.resume
             }
             aria-pressed={!autoPlay}
             className="grid size-10 place-items-center rounded-full bg-[var(--ink)] text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
@@ -209,10 +251,12 @@ function ProjectPage({
   project,
   stage,
   src,
+  emptyImage,
 }: {
   project: string;
-  stage: "قبل" | "بعد";
+  stage: string;
   src: string;
+  emptyImage: string;
 }) {
   return (
     <figure className="relative mx-auto w-full max-w-[330px]">
@@ -235,7 +279,7 @@ function ProjectPage({
             </div>
           ) : (
             <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
-              تصویر پیج در مرحلهٔ «{stage}» هنوز قرار نگرفته.
+              {emptyImage.replace("{stage}", stage)}
             </div>
           )}
           <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[var(--ink)] shadow-[0_4px_14px_rgba(27,36,64,.16)]">

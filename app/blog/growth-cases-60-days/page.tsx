@@ -5,7 +5,14 @@ export const metadata: Metadata = {
   title: "نتایج چهار پروژهٔ رشد پیج در ۶۰ روز | رضا دورقی",
   description:
     "مرور نتایج ثبت‌شده در چهار پروژهٔ رشد پیج در حوزه‌های آموزش هوش مصنوعی، آموزش اینستاگرام، پزشکی و طلا و جواهر.",
-  alternates: { canonical: "/blog/growth-cases-60-days/" },
+  alternates: {
+    canonical: "/blog/growth-cases-60-days/",
+    languages: {
+      fa: "/blog/growth-cases-60-days/",
+      en: "/en/blog/growth-cases-60-days/",
+      ar: "/ar/blog/growth-cases-60-days/",
+    },
+  },
   openGraph: {
     type: "article",
     title: "نتایج چهار پروژهٔ رشد پیج در ۶۰ روز",
@@ -24,7 +31,7 @@ const results = [
 
 export default function GrowthCasesArticle() {
   return (
-    <BlogFrame>
+    <BlogFrame path="/blog/growth-cases-60-days">
       <article className="pt-6">
         <p className="mb-2 font-semibold text-[var(--blue)]">مطالعهٔ موردی</p>
         <h1 className="mb-4 text-3xl font-black leading-[1.5] sm:text-4xl">
