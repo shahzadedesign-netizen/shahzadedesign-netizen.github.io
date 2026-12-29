@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
-import LanguageSwitcher from "../components/LanguageSwitcher";
+import HomeTop from "../components/HomeTop";
 import ResponsiveVideo from "../components/ResponsiveVideo";
 import { blogArticles } from "./blog/articles";
 
@@ -16,14 +16,10 @@ const dataVideo = (filename: string) =>
     ? `/data/videos/${filename}`
     : "";
 
-const showreelVideo = dataVideo("showreel.mp4");
-const showreelPoster = dataImage("showreel.webp");
-
 const buttonClassName =
-  "inline-block rounded-full bg-[var(--blue)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]";
-
-const screenClassName =
-  "bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[linear-gradient(135deg,#7C4DFF_0%,#9B5CF6_100%)] px-6 py-[10px] font-semibold text-white focus-visible:outline-3 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-[3px]";
+const secondaryButtonClassName =
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--peach)] px-6 py-[10px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--sky)] focus-visible:outline-3 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-[3px]";
 
 const descriptionClassName = "max-w-[60ch] text-[var(--mute)]";
 
@@ -62,10 +58,12 @@ function DataImage({
   filename,
   alt,
   sizes,
+  fit = "contain",
 }: {
   filename: string;
   alt: string;
   sizes: string;
+  fit?: "contain" | "cover";
 }) {
   const src = dataImage(filename);
 
@@ -73,7 +71,7 @@ function DataImage({
 
   return (
     <Image
-      className="object-cover"
+      className={fit === "contain" ? "object-contain" : "object-cover"}
       src={src}
       alt={alt}
       fill
@@ -88,126 +86,67 @@ const growthProjects = [
   {
     title: "آموزش هوش مصنوعی",
     followers: "۱۲۰ هزار",
-    theme: "bg-[linear-gradient(135deg,#7141c8,#ba54cc)]",
+    theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]",
     beforeImage: dataImage("ai-before.webp"),
     afterImage: dataImage("ai-after.webp"),
   },
   {
     title: "آموزش اینستاگرام",
     followers: "۷۰ هزار",
-    theme: "bg-[linear-gradient(135deg,#197aa8,#55c9bd)]",
+    theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]",
     beforeImage: dataImage("instagram-before.webp"),
     afterImage: dataImage("instagram-after.webp"),
   },
   {
     title: "پزشکی",
     followers: "۲۷ هزار",
-    theme: "bg-[linear-gradient(135deg,#db7758,#f2b467)]",
+    theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]",
     beforeImage: dataImage("medical-before.webp"),
     afterImage: dataImage("medical-after.webp"),
   },
   {
     title: "طلا و جواهر",
     followers: "۵ هزار",
-    theme: "bg-[linear-gradient(135deg,#4c5aa7,#8b82df)]",
+    theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]",
     beforeImage: dataImage("jewelry-before.webp"),
     afterImage: dataImage("jewelry-after.webp"),
   },
 ];
 
+const graphicItems = [
+  { filename: "g1.webp", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول" },
+  { filename: "g2.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش دوم" },
+  { filename: "g3.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش سوم" },
+  { filename: "g4.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش چهارم" },
+  { filename: "g5.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش پنجم" },
+  { filename: "g6.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش ششم" },
+];
+
 export default function Home() {
+  const availableGraphicItems = graphicItems.filter((item) => dataImage(item.filename));
+
   return (
-    <div className="mx-auto w-[calc(100%-32px)] max-w-[1100px]">
-      <header className="flex items-center justify-between py-5">
-        <strong>رضا دورقی</strong>
-        <div className="flex flex-wrap items-center gap-4">
-          <LanguageSwitcher current="fa" />
-          <a className={buttonClassName} href="#contact">گفت‌وگو دربارهٔ پروژه</a>
-        </div>
-      </header>
+    <>
+      <HomeTop
+        direction="rtl"
+        heroContact="ثبت درخواست همکاری"
+        heroDescription="از ایده و سناریو تا تدوین و طراحی؛ ویدیوهایی متناسب با مخاطب و هدف کسب‌وکار شما."
+        heroTitle={<>تدوین ریلز و ویدیوی تبلیغاتی<br />برای اینستاگرام</>}
+        heroWork="دیدن نمونه‌کارها"
+        homeHref="/"
+        lang="fa"
+        locale="fa"
+        name="رضا دورقی"
+        navLinks={[
+          { href: "#videos", label: "تدوین ویدیو" },
+          { href: "#design", label: "طراحی گرافیک" },
+          { href: "#growth", label: "رشد پیج‌ها" },
+          { href: "#about", label: "درباره من" },
+          { href: "/blog/", label: "مطالب کاربردی" },
+        ]}
+      />
 
-      <main>
-        <div className="grid grid-cols-[1fr_1.15fr] items-center gap-10 py-10 max-[800px]:grid-cols-1">
-          <div>
-            <h1 className="text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.35]">
-              تدوین ریلز و ویدیوی تبلیغاتی
-              <br />برای اینستاگرام
-            </h1>
-            <p className={`${descriptionClassName} my-4 mb-6 text-[1.15rem]`}>
-              از ایده و سناریو تا تدوین و طراحی؛ ویدیوهایی متناسب با مخاطب و
-              هدف کسب‌وکار شما.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a className={buttonClassName} href="#videos">
-                دیدن نمونه‌کارها
-              </a>
-              <a
-                className="inline-block rounded-full bg-[var(--sky)] px-6 py-[10px] font-semibold text-[var(--ink)] focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-[3px]"
-                href="#contact"
-              >
-                ثبت درخواست همکاری
-              </a>
-            </div>
-          </div>
-          {showreelVideo ? (
-            <ResponsiveVideo
-              className={screenClassName}
-              label="ویدیوی معرفی نمونه‌کارها"
-              orientation="landscape"
-              poster={showreelPoster || undefined}
-              src={showreelVideo}
-            />
-          ) : showreelPoster ? (
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-[var(--ink)]">
-              <Image
-                className="object-contain"
-                src={showreelPoster}
-                alt="کاور ویدیوی معرفی نمونه‌کارهای رضا دورقی"
-                fill
-                sizes="(max-width: 800px) 100vw, 550px"
-                unoptimized
-              />
-            </div>
-          ) : (
-            <div className={screenClassName} aria-hidden="true" />
-          )}
-        </div>
-
-        <nav
-          className="my-2 mb-10 grid grid-cols-5 gap-[6px] max-[800px]:grid-cols-2"
-          aria-label="بخش‌های صفحه"
-        >
-          <a
-            className="rounded-xl bg-[var(--peach)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
-            href="#videos"
-          >
-            تدوین ویدیو
-          </a>
-          <a
-            className="rounded-xl bg-[var(--lilac)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
-            href="#design"
-          >
-            طراحی گرافیک
-          </a>
-          <a
-            className="rounded-xl bg-[var(--mint)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
-            href="#growth"
-          >
-            رشد پیج‌ها
-          </a>
-          <a
-            className="rounded-xl bg-[var(--sky)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
-            href="#about"
-          >
-            درباره من
-          </a>
-          <a
-            className="rounded-xl bg-[var(--peach)] p-[14px_12px] font-semibold transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
-            href="/blog/"
-          >
-            مطالب کاربردی
-          </a>
-        </nav>
+      <main className="mx-auto w-[calc(100%-32px)] max-w-[1100px]">
 
         <section className="scroll-mt-3 py-14" id="videos">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
@@ -217,14 +156,14 @@ export default function Home() {
             از محتوای آموزشی تا ویدیوهای تبلیغاتی؛ با شروع روشن، ریتم مناسب و
             انتقال واضح پیام.
           </p>
-          <div className="mt-6 grid grid-cols-4 gap-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:snap-mandatory max-[800px]:overflow-x-auto">
+          <div className="portfolio-horizontal-scroll mt-6 grid grid-cols-4 gap-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:snap-mandatory max-[800px]:overflow-x-auto">
             {videoProjects.map((video) => (
               <article
-                className="flex min-w-0 flex-col items-center max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start"
+                className="flex min-w-0 flex-col items-center rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-3 max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start"
                 key={video.src}
               >
                 <ResponsiveVideo
-                  className="max-w-[220px] bg-[linear-gradient(135deg,var(--sky),var(--lilac),var(--peach))]"
+                  className="max-w-[220px] bg-[var(--media-bg)]"
                   label={video.label}
                   poster={video.poster}
                   src={video.src}
@@ -245,49 +184,25 @@ export default function Home() {
             از پست و استوری تا محتوای تبلیغاتی؛ طراحی‌هایی هماهنگ با هویت و پیام
             برندتان.
           </p>
-          <div className="mt-6 grid auto-rows-[220px] grid-cols-4 gap-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2">
-            <div className="relative col-span-2 row-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--peach)]">
-              <DataImage
-                filename="g1.webp"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول"
-                sizes="(max-width: 800px) 50vw, 550px"
-              />
-            </div>
-            <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <DataImage
-                filename="g2.jpg"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش دوم"
-                sizes="(max-width: 800px) 50vw, 275px"
-              />
-            </div>
-            <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <DataImage
-                filename="g3.jpg"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش سوم"
-                sizes="(max-width: 800px) 50vw, 275px"
-              />
-            </div>
-            <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <DataImage
-                filename="g4.jpg"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش چهارم"
-                sizes="(max-width: 800px) 50vw, 275px"
-              />
-            </div>
-            <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[var(--mint)]">
-              <DataImage
-                filename="g5.jpg"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش پنجم"
-                sizes="(max-width: 800px) 50vw, 275px"
-              />
-            </div>
-            <div className="relative col-span-2 min-h-0 overflow-hidden rounded-[18px] bg-[var(--lilac)]">
-              <DataImage
-                filename="g6.jpg"
-                alt="نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش ششم"
-                sizes="(max-width: 800px) 100vw, 550px"
-              />
-            </div>
+          <div className={`mt-6 grid gap-4 ${availableGraphicItems.length === 1 ? "grid-cols-1" : "auto-rows-[220px] grid-cols-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2"}`}>
+            {availableGraphicItems.map((item) => {
+              const isFeature = item.filename === "g1.webp";
+              const isWide = item.filename === "g6.jpg";
+              const isOnlyItem = availableGraphicItems.length === 1;
+
+              return (
+                <div
+                  className={`relative min-h-0 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--media-bg)] ${isOnlyItem ? "mx-auto aspect-square w-full max-w-[560px]" : isFeature ? "col-span-2 row-span-2" : isWide ? "col-span-2" : ""}`}
+                  key={item.filename}
+                >
+                  <DataImage
+                    filename={item.filename}
+                    alt={item.alt}
+                    sizes={isFeature || isWide ? "(max-width: 800px) 100vw, 550px" : "(max-width: 800px) 50vw, 275px"}
+                  />
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -312,7 +227,7 @@ export default function Home() {
           <div className="mt-6 grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
             {blogArticles.map((article) => (
               <article
-                className="rounded-[22px] border border-[var(--lilac)] bg-white p-6"
+                className="rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6"
                 key={article.href}
               >
                 <h3 className="mb-2 text-xl font-black leading-8">
@@ -335,7 +250,7 @@ export default function Home() {
         </section>
 
         <section
-          className="scroll-mt-3 rounded-[32px] bg-[var(--mint)] p-[40px_clamp(20px,5vw,56px)]"
+          className="my-14 scroll-mt-3 rounded-[32px] border border-[var(--line)] bg-[var(--card)] p-[40px_clamp(20px,5vw,56px)] max-[800px]:my-10"
           id="growth"
         >
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
@@ -345,7 +260,7 @@ export default function Home() {
             برای هر پیج، مسیر محتوا متناسب با حوزه و مخاطبان همان کسب‌وکار
             برنامه‌ریزی شد.
           </p>
-          <div className="text-[clamp(3rem,10vw,6rem)] font-black leading-[1.4] text-[var(--blue)]">
+          <div className="text-[clamp(3rem,10vw,6rem)] font-black leading-[1.4] text-[var(--accent-light)]">
             ۲۲۲ هزار
           </div>
           <p className={descriptionClassName}>
@@ -355,11 +270,11 @@ export default function Home() {
         </section>
 
         <section
-          className="grid scroll-mt-3 grid-cols-[240px_1fr] items-center gap-8 py-14 max-[800px]:grid-cols-1"
+          className="my-14 grid scroll-mt-3 grid-cols-[240px_1fr] items-center gap-8 rounded-[28px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 max-[800px]:my-10 max-[800px]:grid-cols-1"
           id="about"
         >
-          <div className="relative aspect-square w-full max-w-[200px] overflow-hidden rounded-full bg-[var(--peach)] min-[801px]:max-w-none">
-            <DataImage filename="me.webp" alt="رضا دورقی" sizes="240px" />
+          <div className="relative aspect-square w-full max-w-[200px] overflow-hidden rounded-full border border-[var(--line)] bg-[var(--peach)] min-[801px]:max-w-none">
+            <DataImage filename="me.webp" alt="رضا دورقی" sizes="240px" fit="cover" />
           </div>
           <div>
             <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
@@ -371,22 +286,22 @@ export default function Home() {
               هویت برند هماهنگ باشد و پیام روشنی برای مخاطب داشته باشد.
             </p>
             <div className="mt-5 flex flex-wrap justify-end gap-2 [direction:ltr]">
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 Premiere Pro
               </span>
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 After Effects
               </span>
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 Photoshop
               </span>
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 Audition
               </span>
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 Figma
               </span>
-              <span className="rounded-full bg-[var(--lilac)] px-4 py-[6px] font-semibold">
+              <span className="rounded-full border border-[var(--line)] bg-[var(--peach)] px-4 py-[6px] font-semibold text-[var(--mute)]">
                 Blender
               </span>
             </div>
@@ -394,7 +309,7 @@ export default function Home() {
         </section>
 
         <section
-          className="mb-8 scroll-mt-3 rounded-[32px] bg-[var(--sky)] p-[48px_20px] text-center"
+          className="mt-14 mb-8 scroll-mt-3 rounded-[32px] border border-[var(--line)] bg-[var(--card)] p-[40px_20px] text-center sm:p-[48px_32px] max-[800px]:mt-10"
           id="contact"
         >
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
@@ -408,15 +323,15 @@ export default function Home() {
             <a className={buttonClassName} href="https://t.me/reezinsta">
               شروع گفت‌وگو در تلگرام
             </a>
-            <a className={buttonClassName} href="tel:+989016652526">
+            <a className={secondaryButtonClassName} href="tel:+989016652526">
               تماس با رضا
             </a>
-            <a className={buttonClassName} href="https://instagram.com/reezinsta">
+            <a className={secondaryButtonClassName} href="https://instagram.com/reezinsta">
               دیدن صفحهٔ اینستاگرام
             </a>
           </div>
         </section>
       </main>
-    </div>
+    </>
   );
 }

@@ -1,0 +1,118 @@
+.marquee {
+  display: grid;
+  gap: 12px;
+  width: 100vw;
+  margin-inline: calc((100% - 100vw) / 2);
+  padding-block: 8px 36px;
+  overflow: hidden;
+}
+
+.row {
+  overflow: hidden;
+  direction: ltr;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+.track,
+.sequence {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.track {
+  will-change: transform;
+}
+
+.sequence {
+  gap: 14px;
+  padding-inline-end: 14px;
+}
+
+.left .track {
+  animation: portfolio-marquee-left 52s linear infinite;
+}
+
+.right .track {
+  animation: portfolio-marquee-right 58s linear infinite;
+}
+
+.row:hover .track,
+.row:focus-within .track {
+  animation-play-state: paused;
+}
+
+.tile {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(190, 179, 255, 0.16);
+  border-radius: 18px;
+  background: #17133a;
+}
+
+.portrait {
+  width: 98px;
+  height: 174px;
+}
+
+.wide {
+  width: 244px;
+  height: 174px;
+}
+
+.tile img {
+  object-fit: contain;
+}
+
+@keyframes portfolio-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes portfolio-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .marquee {
+    gap: 10px;
+    padding-block: 4px 28px;
+  }
+
+  .sequence {
+    gap: 10px;
+    padding-inline-end: 10px;
+  }
+
+  .portrait {
+    width: 82px;
+    height: 146px;
+  }
+
+  .wide {
+    width: 204px;
+    height: 146px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

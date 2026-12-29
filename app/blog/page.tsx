@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   return (
     <BlogFrame>
-      <section className="border-b border-[var(--lilac)] py-10 sm:py-14">
+      <section className="border-b border-[var(--line)] py-10 sm:py-14">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--blue)]">مطالب کاربردی</p>
         <h1 className="mb-3 max-w-[18ch] text-3xl font-black leading-[1.35] sm:text-5xl">
           راهنمای ریلز و تولید محتوای اینستاگرام
@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
 
       <section className="py-4" aria-label="فهرست مطالب">
         {blogArticles.map((article, index) => (
-          <article className="grid gap-4 border-b border-[var(--lilac)] py-7 sm:grid-cols-[72px_1fr] sm:gap-6" key={article.href}>
+          <article className="grid gap-4 border-b border-[var(--line)] py-7 sm:grid-cols-[72px_1fr] sm:gap-6" key={article.href}>
             <span className="text-sm font-bold text-[var(--blue)]">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <p className="mb-2 text-sm font-semibold text-[var(--mute)]">{article.category}</p>

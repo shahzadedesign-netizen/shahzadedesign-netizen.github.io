@@ -74,7 +74,7 @@ export default function ChoosingReelsArticle() {
             </p>
           </section>
 
-          <section className="rounded-[22px] bg-[var(--sky)] p-6">
+          <section className="rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6">
             <h2 className="mb-2 text-2xl font-black">یک انتخاب ساده</h2>
             <p>
               هدف محتوا را در یک جمله بنویسید، مخاطب اصلی را مشخص کنید و بعد
@@ -90,7 +90,7 @@ export default function ChoosingReelsArticle() {
           </section>
         </div>
 
-        <p className="mt-8 rounded-[22px] border border-[var(--lilac)] bg-white p-6">
+        <p className="mt-8 rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6">
           برای انتخاب فرمت و تدوین ویدیوی پیجتان،
           <a className="mx-1 font-bold text-[var(--blue)] underline underline-offset-4" href="/#contact">
             دربارهٔ پروژه پیام بدهید

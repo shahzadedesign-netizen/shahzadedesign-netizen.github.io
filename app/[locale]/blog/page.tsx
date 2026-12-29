@@ -26,17 +26,17 @@ export default async function LocalizedBlogIndex({ params }: Props) {
   const copy = localizedCopy[locale];
   return (
     <LocalizedBlogFrame locale={locale}>
-      <section className="border-b border-[var(--lilac)] py-10 sm:py-14">
+      <section className="border-b border-[var(--line)] py-10 sm:py-14">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--blue)]">{copy.navBlog}</p>
         <h1 className="mb-3 max-w-[18ch] text-3xl font-black leading-[1.35] sm:text-5xl">{copy.blogIndexTitle}</h1>
         <p className="max-w-[65ch] text-[var(--mute)]">{copy.blogIndexDescription}</p>
         <div className="mt-6 flex flex-wrap gap-2">
-          {[...new Set(copy.blogArticles.map((article) => article.category))].map((category) => <span className="rounded-full border border-[var(--lilac)] bg-white px-3 py-1 text-sm" key={category}>{category}</span>)}
+          {[...new Set(copy.blogArticles.map((article) => article.category))].map((category) => <span className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-sm" key={category}>{category}</span>)}
         </div>
       </section>
       <section aria-label={copy.allArticles} className="py-4">
         {copy.blogArticles.map((article, index) => (
-          <article className="grid gap-4 border-b border-[var(--lilac)] py-7 sm:grid-cols-[72px_1fr] sm:gap-6" key={article.slug}>
+          <article className="grid gap-4 border-b border-[var(--line)] py-7 sm:grid-cols-[72px_1fr] sm:gap-6" key={article.slug}>
             <span className="text-sm font-bold text-[var(--blue)]">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <p className="mb-2 text-sm font-semibold text-[var(--mute)]">{article.category}</p>

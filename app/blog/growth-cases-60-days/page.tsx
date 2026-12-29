@@ -45,7 +45,7 @@ export default function GrowthCasesArticle() {
         <div className="grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
           {results.map((result) => (
             <div
-              className="rounded-[20px] bg-[var(--mint)] p-5"
+              className="rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-5"
               key={result.title}
             >
               <h2 className="mb-1 text-lg font-black">{result.title}</h2>
@@ -75,7 +75,7 @@ export default function GrowthCasesArticle() {
               بررسی شود.
             </p>
           </section>
-          <section className="rounded-[22px] bg-[var(--sky)] p-6">
+          <section className="rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6">
             <h2 className="mb-2 text-2xl font-black">نتیجهٔ پروژهٔ شما از هدفش شروع می‌شود</h2>
             <p>
               اگر می‌خواهید برای پیجتان برنامهٔ محتوا و ویدیوی مناسب داشته باشید،

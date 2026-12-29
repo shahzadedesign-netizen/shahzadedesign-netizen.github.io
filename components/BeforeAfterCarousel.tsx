@@ -113,11 +113,11 @@ export default function BeforeAfterCarousel({
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={() => setAutoPlay(false)}
     >
-      <div className="rounded-[30px] bg-white/80 p-2.5 shadow-[0_18px_44px_rgba(27,36,64,.12)] sm:p-4">
+      <div className="rounded-[30px] border border-[var(--line)] bg-[var(--peach)] p-2.5 shadow-[0_18px_44px_rgba(0,0,0,.2)] sm:p-4">
         <article
           aria-label={text.slideDescription.replace("{current}", String(activeIndex + 1)).replace("{total}", String(projects.length)).replace("{title}", project.title)}
           aria-roledescription={text.slideRole}
-          className={`case-showcase-slide relative overflow-hidden rounded-[24px] p-4 sm:p-7 md:p-8 ${project.theme}`}
+            className={`case-showcase-slide relative overflow-hidden rounded-[24px] border border-[var(--line)] p-4 sm:p-7 md:p-8 ${project.theme}`}
           key={project.title}
           role="group"
         >
@@ -142,7 +142,7 @@ export default function BeforeAfterCarousel({
                 {text.stageDescription}
               </p>
             </div>
-            <div className="shrink-0 rounded-[16px] bg-white px-3 py-2 text-right text-[var(--ink)] shadow-sm sm:px-5 sm:py-3">
+            <div className="shrink-0 rounded-[16px] border border-[var(--line)] bg-[var(--peach)] px-3 py-2 text-right text-[var(--ink)] shadow-sm sm:px-5 sm:py-3">
               <b className="block text-base font-black sm:text-xl">
                 {project.followers}
               </b>
@@ -161,7 +161,7 @@ export default function BeforeAfterCarousel({
             />
             <div
               aria-hidden="true"
-              className="grid size-11 place-items-center rounded-full bg-white text-2xl font-black text-[var(--blue)] shadow-[0_8px_20px_rgba(27,36,64,.18)] max-[700px]:mx-auto max-[700px]:-rotate-90"
+              className="grid size-11 place-items-center rounded-full border border-[var(--line)] bg-[var(--peach)] text-2xl font-black text-[var(--accent-light)] shadow-[0_8px_20px_rgba(0,0,0,.22)] max-[700px]:mx-auto max-[700px]:-rotate-90"
             >
               ←
             </div>
@@ -177,7 +177,7 @@ export default function BeforeAfterCarousel({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4 px-1 sm:px-2">
         <div className="text-sm font-bold text-[var(--ink)]">
-          <span className="text-[var(--blue)]">
+          <span className="text-[var(--accent-light)]">
             {String(activeIndex + 1).padStart(2, "0")}
           </span>
           <span className="mx-1.5 text-[var(--mute)]">/</span>
@@ -190,19 +190,19 @@ export default function BeforeAfterCarousel({
         <div className="flex items-center gap-2">
           <button
             aria-label={text.previous}
-            className="grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-white/80 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
+            className="grid size-10 place-items-center rounded-full border border-[var(--line)] bg-[var(--card)] text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--peach)] focus-visible:outline-3 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-2 motion-reduce:transition-none"
             onClick={() => moveTo(-1)}
             type="button"
           >
             →
           </button>
 
-          <div className="flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-2">
+          <div className="flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--peach)] px-2.5 py-2">
             {projects.map((item, index) => (
               <button
                 aria-label={text.showProject.replace("{title}", item.title)}
                 aria-pressed={index === activeIndex}
-                className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none ${index === activeIndex ? "w-7 bg-[var(--blue)]" : "w-2.5 bg-[var(--ink)]/20 hover:bg-[var(--ink)]/40"}`}
+                className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-2 motion-reduce:transition-none ${index === activeIndex ? "w-7 bg-[var(--accent-light)]" : "w-2.5 bg-[var(--ink)]/25 hover:bg-[var(--ink)]/45"}`}
                 key={item.title}
                 onClick={() => setActiveIndex(index)}
                 type="button"
@@ -212,7 +212,7 @@ export default function BeforeAfterCarousel({
 
           <button
             aria-label={text.next}
-            className="grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-white/80 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
+            className="grid size-10 place-items-center rounded-full border border-[var(--line)] bg-[var(--card)] text-xl font-bold text-[var(--ink)] shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--peach)] focus-visible:outline-3 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-2 motion-reduce:transition-none"
             onClick={() => moveTo(1)}
             type="button"
           >
@@ -224,7 +224,7 @@ export default function BeforeAfterCarousel({
               autoPlay ? text.pause : text.resume
             }
             aria-pressed={!autoPlay}
-            className="grid size-10 place-items-center rounded-full bg-[var(--ink)] text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-[var(--blue)] focus-visible:outline-offset-2 motion-reduce:transition-none"
+            className="grid size-10 place-items-center rounded-full bg-[linear-gradient(135deg,#7C4DFF_0%,#9B5CF6_100%)] text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-[var(--accent-light)] focus-visible:outline-offset-2 motion-reduce:transition-none"
             onClick={() => setAutoPlay((playing) => !playing)}
             type="button"
           >
@@ -235,10 +235,10 @@ export default function BeforeAfterCarousel({
 
       <div
         aria-hidden="true"
-        className="mt-3 h-1 overflow-hidden rounded-full bg-[var(--ink)]/10"
+        className="mt-3 h-1 overflow-hidden rounded-full bg-[var(--line)]"
       >
         <div
-          className="case-showcase-progress h-full rounded-full bg-[var(--blue)]"
+          className="case-showcase-progress h-full rounded-full bg-[linear-gradient(90deg,#7C4DFF_0%,#9B5CF6_100%)]"
           key={`${activeIndex}-${isAdvancing}`}
           style={{ animationPlayState: isAdvancing ? "running" : "paused" }}
         />
@@ -278,11 +278,11 @@ function ProjectPage({
               />
             </div>
           ) : (
-            <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[var(--mute)]">
+            <div className="absolute inset-0 grid place-items-center bg-white p-6 text-center text-sm font-semibold text-[#514B69]">
               {emptyImage.replace("{stage}", stage)}
             </div>
           )}
-          <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[var(--ink)] shadow-[0_4px_14px_rgba(27,36,64,.16)]">
+          <span className="absolute right-3 top-3 rounded-full bg-white px-4 py-1.5 text-sm font-black text-[#17133A] shadow-[0_4px_14px_rgba(27,36,64,.16)]">
             {stage}
           </span>
         </div>
