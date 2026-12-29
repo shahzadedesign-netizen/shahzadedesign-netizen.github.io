@@ -4,6 +4,7 @@ import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
 import HomeTop from "../components/HomeTop";
 import ResponsiveVideo from "../components/ResponsiveVideo";
+import { getCollectionImages } from "../lib/collection-images";
 import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
@@ -123,7 +124,16 @@ const graphicItems = [
 ];
 
 export default function Home() {
-  const availableGraphicItems = graphicItems.filter((item) => dataImage(item.filename));
+  const collectionGraphicItems = getCollectionImages().filter((item) => item.shape === "wide");
+  const availableGraphicItems = collectionGraphicItems.length > 0
+    ? collectionGraphicItems.map((item, index) => ({
+        filename: item.filename,
+        src: item.src,
+        alt: `نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش ${index + 1}`,
+      }))
+    : graphicItems
+        .filter((item) => dataImage(item.filename))
+        .map((item) => ({ ...item, src: dataImage(item.filename) }));
 
   return (
     <>
@@ -184,25 +194,23 @@ export default function Home() {
             از پست و استوری تا محتوای تبلیغاتی؛ طراحی‌هایی هماهنگ با هویت و پیام
             برندتان.
           </p>
-          <div className={`mt-6 grid gap-4 ${availableGraphicItems.length === 1 ? "grid-cols-1" : "auto-rows-[220px] grid-cols-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2"}`}>
-            {availableGraphicItems.map((item) => {
-              const isFeature = item.filename === "g1.webp";
-              const isWide = item.filename === "g6.jpg";
-              const isOnlyItem = availableGraphicItems.length === 1;
-
-              return (
-                <div
-                  className={`relative min-h-0 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--media-bg)] ${isOnlyItem ? "mx-auto aspect-square w-full max-w-[560px]" : isFeature ? "col-span-2 row-span-2" : isWide ? "col-span-2" : ""}`}
-                  key={item.filename}
-                >
-                  <DataImage
-                    filename={item.filename}
-                    alt={item.alt}
-                    sizes={isFeature || isWide ? "(max-width: 800px) 100vw, 550px" : "(max-width: 800px) 50vw, 275px"}
-                  />
-                </div>
-              );
-            })}
+          <div className={`mt-6 grid gap-4 ${availableGraphicItems.length === 1 ? "grid-cols-1" : "grid-cols-4 max-[800px]:grid-cols-2"}`}>
+            {availableGraphicItems.map((item) => (
+              <div
+                className={`relative aspect-[7/5] w-full overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--media-bg)] ${availableGraphicItems.length === 1 ? "mx-auto max-w-[700px]" : ""}`}
+                key={item.filename}
+              >
+                <Image
+                  className="object-contain"
+                  src={item.src}
+                  alt={item.alt}
+                  sizes={availableGraphicItems.length === 1 ? "(max-width: 800px) 100vw, 700px" : "(max-width: 800px) 50vw, 275px"}
+                  fill
+                  loading="lazy"
+                  unoptimized
+                />
+              </div>
+            ))}
           </div>
         </section>
 

@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { getCollectionImages, type CollectionImage } from "../lib/collection-images";
 import styles from "./WorkMarquee.module.css";
 
-type WorkItem = { src: string; shape: "portrait" | "wide" };
+type WorkItem = Pick<CollectionImage, "src" | "shape">;
 
-const firstRow = [
+const fallbackFirstRow = [
   { src: "/data/images/v1.webp", shape: "portrait" },
   { src: "/data/images/g1.webp", shape: "wide" },
   { src: "/data/images/ai-after.webp", shape: "portrait" },
@@ -12,7 +13,7 @@ const firstRow = [
   { src: "/data/images/v3.webp", shape: "portrait" },
 ] satisfies readonly WorkItem[];
 
-const secondRow = [
+const fallbackSecondRow = [
   { src: "/data/images/medical-after.webp", shape: "portrait" },
   { src: "/data/images/v4.webp", shape: "portrait" },
   { src: "/data/images/jewelry-after.webp", shape: "portrait" },
@@ -20,6 +21,16 @@ const secondRow = [
   { src: "/data/images/g1.webp", shape: "wide" },
   { src: "/data/images/instagram-before.webp", shape: "portrait" },
 ] satisfies readonly WorkItem[];
+
+function getMarqueeRows(): [readonly WorkItem[], readonly WorkItem[]] {
+  const collectionItems = getCollectionImages().map(({ src, shape }) => ({ src, shape }));
+  if (collectionItems.length === 0) return [fallbackFirstRow, fallbackSecondRow];
+
+  const firstRow = collectionItems.filter((_, index) => index % 2 === 0);
+  const secondRow = collectionItems.filter((_, index) => index % 2 === 1);
+
+  return [firstRow, secondRow.length > 0 ? secondRow : firstRow];
+}
 
 function Sequence({ items }: { items: readonly WorkItem[] }) {
   return (
@@ -37,6 +48,8 @@ function Sequence({ items }: { items: readonly WorkItem[] }) {
 }
 
 export default function WorkMarquee() {
+  const [firstRow, secondRow] = getMarqueeRows();
+
   return (
     <div aria-hidden="true" className={styles.marquee}>
       <div className={`${styles.row} ${styles.left}`}>

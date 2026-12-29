@@ -5,6 +5,7 @@ import BeforeAfterCarousel from "./BeforeAfterCarousel";
 import HomeTop from "./HomeTop";
 import LanguageSwitcher, { type SiteLocale } from "./LanguageSwitcher";
 import ResponsiveVideo from "./ResponsiveVideo";
+import { getCollectionImages } from "../lib/collection-images";
 import { localizedCopy, sitePath } from "../lib/localized-copy";
 
 const image = (name: string) =>
@@ -36,7 +37,12 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
     : { carouselLabel: "Project results", slideDescription: "Project {current} of {total}: {title}", slideRole: "slide", result: "Recorded result", stageDescription: "The page at the start and end of the project", followers: "Follower growth", before: "Before", after: "After", previous: "Previous project", next: "Next project", showProject: "Show {title} project", pause: "Pause autoplay", resume: "Resume autoplay", emptyImage: "The page image for “{stage}” has not been added yet." };
   const videoFiles = ["v1", "v2", "v3", "v4"];
   const graphicFiles = ["g1.webp", "g2.jpg", "g3.jpg", "g4.jpg", "g5.jpg", "g6.jpg"];
-  const availableGraphicFiles = graphicFiles.filter((filename) => image(filename));
+  const collectionGraphicFiles = getCollectionImages().filter((item) => item.shape === "wide");
+  const availableGraphicFiles = collectionGraphicFiles.length > 0
+    ? collectionGraphicFiles
+    : graphicFiles
+        .filter((filename) => image(filename))
+        .map((filename) => ({ filename, src: image(filename) }));
 
   return (
     <>
@@ -73,13 +79,23 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
 
         <section className="scroll-mt-3 py-14" id="design">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black">{copy.designTitle}</h2><p className="max-w-[60ch] text-[var(--mute)]">{copy.designDescription}</p>
-          <div className={`mt-6 grid gap-4 ${availableGraphicFiles.length === 1 ? "grid-cols-1" : "auto-rows-[220px] grid-cols-4 max-[800px]:auto-rows-[170px] max-[800px]:grid-cols-2"}`}>
-            {availableGraphicFiles.map((filename) => {
-              const isFeature = filename === "g1.webp";
-              const isWide = filename === "g6.jpg";
-              const isOnlyItem = availableGraphicFiles.length === 1;
-              return <div className={`relative min-h-0 overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--media-bg)] ${isOnlyItem ? "mx-auto aspect-square w-full max-w-[560px]" : isFeature ? "col-span-2 row-span-2" : isWide ? "col-span-2" : ""}`} key={filename}><MediaImage alt={copy.designAlt} filename={filename} /></div>;
-            })}
+          <div className={`mt-6 grid gap-4 ${availableGraphicFiles.length === 1 ? "grid-cols-1" : "grid-cols-4 max-[800px]:grid-cols-2"}`}>
+            {availableGraphicFiles.map(({ filename, src }) => (
+              <div
+                className={`relative aspect-[7/5] w-full overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--media-bg)] ${availableGraphicFiles.length === 1 ? "mx-auto max-w-[700px]" : ""}`}
+                key={filename}
+              >
+                <Image
+                  alt={copy.designAlt}
+                  className="object-contain"
+                  fill
+                  loading="lazy"
+                  sizes={availableGraphicFiles.length === 1 ? "(max-width: 800px) 100vw, 700px" : "(max-width: 800px) 50vw, 275px"}
+                  src={src}
+                  unoptimized
+                />
+              </div>
+            ))}
           </div>
         </section>
 
