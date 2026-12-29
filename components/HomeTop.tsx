@@ -66,6 +66,10 @@ export default function HomeTop({
               src="/data/images/me-hero.png"
               unoptimized
             />
+            <div className={styles.portraitCaption}>
+              <strong className={styles.portraitName}>{name}</strong>
+              <p className={styles.portraitRole}>{heroTitle}</p>
+            </div>
           </div>
         </div>
       </div>
