@@ -70,7 +70,7 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
         <section className="scroll-mt-3 py-14" id="videos">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black">{copy.videosTitle}</h2><p className="max-w-[60ch] text-[var(--mute)]">{copy.videosDescription}</p>
           <div className="portfolio-horizontal-scroll mt-6 grid grid-cols-4 gap-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:overflow-x-auto">
-            {videoFiles.map((name, index) => <article className="flex min-w-0 flex-col items-center rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-3 max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start" key={name}>
+            {videoFiles.map((name, index) => <article className="flex min-w-0 flex-col items-center max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start" key={name}>
               <ResponsiveVideo className="max-w-[220px] bg-[var(--media-bg)]" label={`${copy.videosTitle} ${index + 1}`} poster={image(`${name}.webp`) || undefined} src={video(`${name}.mp4`)} />
               <p className="mt-3 max-w-[220px] text-sm leading-7 text-[var(--mute)]">{copy.videoDescriptions[index]}</p>
             </article>)}

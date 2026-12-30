@@ -169,7 +169,7 @@ export default function Home() {
           <div className="portfolio-horizontal-scroll mt-6 grid grid-cols-4 gap-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:snap-mandatory max-[800px]:overflow-x-auto">
             {videoProjects.map((video) => (
               <article
-                className="flex min-w-0 flex-col items-center rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-3 max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start"
+                className="flex min-w-0 flex-col items-center max-[800px]:w-[70%] max-[800px]:max-w-[220px] max-[800px]:flex-none max-[800px]:snap-start"
                 key={video.src}
               >
                 <ResponsiveVideo
