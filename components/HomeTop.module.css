@@ -79,6 +79,14 @@
   line-height: 1.85;
 }
 
+.heroNote {
+  max-width: 60ch;
+  margin: -14px 0 24px;
+  color: #c5c0dd;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -199,6 +207,11 @@
   .description {
     margin-block: 16px 22px;
     font-size: 16px;
+  }
+
+  .heroNote {
+    margin-block: -12px 20px;
+    font-size: 14px;
   }
 
   .button {

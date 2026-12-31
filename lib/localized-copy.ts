@@ -18,11 +18,21 @@ export const localizedCopy = {
     heroTitle: "Instagram Reels & promotional video editing",
     heroDescription:
       "From concept and scripting to editing and design, videos shaped around your audience and business goal.",
+    heroNote:
+      "I'm Reza Douraghi, a Reels editor. I work with clients in person and online.",
+    heroImageAlt: "Portrait of Reza Douraghi, Reels editor and graphic designer",
     heroWork: "View selected work",
+    videoPortfolioLink: "Reels editing portfolio",
     heroContact: "Discuss a project",
-    videosTitle: "Reels and videos for social media",
+    videosTitle: "Instagram Reels editing portfolio",
     videosDescription:
       "From educational content to promotional videos, with a clear opening, considered pacing, and a message people understand.",
+    videoCardTitles: [
+      "Educational Reels editing",
+      "Motion graphics Reel",
+      "Blogger-style and comedy Reel",
+      "Promotional sales Reel",
+    ],
     aiVideosNav: "AI videos",
     aiVideosTitle: "Videos created with AI",
     aiVideosDescription:
@@ -46,6 +56,7 @@ export const localizedCopy = {
       "combined follower growth across four recent projects in 60 days",
     projectTitles: ["AI education", "Instagram education", "Healthcare", "Jewelry"],
     aboutTitle: "Reza Douraghi | Video editor and graphic designer",
+    aboutImageAlt: "Portrait of Reza Douraghi, video editor and graphic designer",
     aboutDescription:
       "I have worked in visual content for more than seven years. I bring editing, graphic design, and content planning together to create work that fits the brand and communicates clearly.",
     blogTitle: "Guides to video content",
@@ -56,6 +67,51 @@ export const localizedCopy = {
     contactTitle: "Ready to plan your next project?",
     contactDescription:
       "Share your project and goal, and we can talk through the right direction.",
+    servicesTitle: "What does Reels editing include?",
+    servicesItems: [
+      "Editing and pacing",
+      "Persian subtitles",
+      "Motion graphics",
+      "Sound design",
+      "Music selection",
+      "Color correction",
+      "Cover design",
+    ],
+    servicesDescription: "When needed, I can also prepare the idea and script.",
+    processTitle: "Reels editing workflow",
+    processSteps: [
+      "Discuss the page's goal",
+      "Script",
+      "Receive the raw footage",
+      "Editing",
+      "Revisions and final delivery",
+    ],
+    pricingTitle: "How much does Reels editing cost?",
+    pricingDescription:
+      "The cost depends on video length, the amount of motion graphics, whether a script is needed, and the number of videos. Message me for an estimate.",
+    faqTitle: "Frequently asked questions",
+    faqItems: [
+      {
+        question: "Can we work together online?",
+        answer: "Yes. You send the files online and receive the finished work the same way.",
+      },
+      {
+        question: "Do you also write scripts?",
+        answer: "Yes. The work can cover everything from the idea and script through editing.",
+      },
+      {
+        question: "How long does it take to deliver each Reel?",
+        answer: "Depending on the complexity of the work, one to three days.",
+      },
+      {
+        question: "How many revisions can I request?",
+        answer: "Each project includes one revision.",
+      },
+      {
+        question: "Do you also provide filming?",
+        answer: "Yes, I also provide professional filming.",
+      },
+    ],
     telegram: "Message on Telegram",
     call: "Call Reza",
     instagram: "Visit Instagram",
@@ -118,11 +174,21 @@ export const localizedCopy = {
     heroTitle: "مونتاج ريلز وفيديوهات إعلانية لإنستغرام",
     heroDescription:
       "من الفكرة وكتابة السيناريو إلى المونتاج والتصميم، نصنع فيديوهات تناسب جمهورك وهدف مشروعك.",
+    heroNote:
+      "أنا رضا دورقي، محرر ريلز، وأعمل مع العملاء حضورياً وعبر الإنترنت.",
+    heroImageAlt: "صورة رضا دورقي، محرر ريلز ومصمم جرافيك",
     heroWork: "شاهد نماذج الأعمال",
+    videoPortfolioLink: "نماذج مونتاج الريلز",
     heroContact: "ناقش مشروعك",
-    videosTitle: "ريلز وفيديوهات لمنصات التواصل",
+    videosTitle: "نماذج مونتاج ريلز إنستغرام",
     videosDescription:
       "من المحتوى التعليمي إلى الفيديوهات الإعلانية، ببداية واضحة وإيقاع مدروس ورسالة سهلة الفهم.",
+    videoCardTitles: [
+      "مونتاج ريلز تعليمي",
+      "ريلز موشن جرافيك",
+      "ريلز بأسلوب صانع المحتوى والفكاهة",
+      "ريلز ترويجي للمبيعات",
+    ],
     aiVideosNav: "فيديوهات AI",
     aiVideosTitle: "فيديوهات منشأة بالذكاء الاصطناعي",
     aiVideosDescription:
@@ -146,6 +212,7 @@ export const localizedCopy = {
       "إجمالي نمو المتابعين في أربعة مشاريع خلال ٦٠ يوماً",
     projectTitles: ["التعليم والذكاء الاصطناعي", "تعليم إنستغرام", "القطاع الطبي", "المجوهرات"],
     aboutTitle: "رضا دورقي | مونتير فيديو ومصمم جرافيك",
+    aboutImageAlt: "صورة رضا دورقي، مونتير فيديو ومصمم جرافيك",
     aboutDescription:
       "أعمل في صناعة المحتوى المرئي منذ أكثر من سبع سنوات. أجمع بين المونتاج والتصميم الجرافيكي وتخطيط المحتوى لإنتاج أعمال تنسجم مع هوية العلامة وتوصل رسالتها بوضوح.",
     blogTitle: "دليل صناعة محتوى الفيديو",
@@ -156,6 +223,51 @@ export const localizedCopy = {
     contactTitle: "هل أنت مستعد لمشروعك القادم؟",
     contactDescription:
       "أرسل تفاصيل مشروعك والهدف منه، لنتحدث عن المسار الأنسب للتعاون.",
+    servicesTitle: "ماذا تشمل خدمات مونتاج الريلز؟",
+    servicesItems: [
+      "المونتاج وضبط الإيقاع",
+      "ترجمة نصية بالفارسية",
+      "رسوم متحركة",
+      "تصميم الصوت",
+      "اختيار الموسيقى",
+      "تصحيح الألوان",
+      "تصميم الغلاف",
+    ],
+    servicesDescription: "يمكنني أيضاً إعداد الفكرة والسيناريو عند الحاجة.",
+    processTitle: "مراحل مونتاج الريلز",
+    processSteps: [
+      "مناقشة هدف الحساب",
+      "كتابة السيناريو",
+      "استلام اللقطات الخام",
+      "المونتاج",
+      "التعديلات والتسليم النهائي",
+    ],
+    pricingTitle: "كم تبلغ تكلفة مونتاج الريلز؟",
+    pricingDescription:
+      "تعتمد التكلفة على مدة الفيديو، ومقدار الرسوم المتحركة، والحاجة إلى كتابة السيناريو، وعدد الفيديوهات. أرسل رسالة للحصول على تقدير للسعر.",
+    faqTitle: "الأسئلة الشائعة",
+    faqItems: [
+      {
+        question: "هل يمكن التعاون عبر الإنترنت؟",
+        answer: "نعم، ترسل الملفات عبر الإنترنت وأسلّمك العمل بالطريقة نفسها.",
+      },
+      {
+        question: "هل تكتب السيناريو أيضاً؟",
+        answer: "نعم، يمكن تنفيذ العمل من الفكرة والسيناريو وحتى المونتاج.",
+      },
+      {
+        question: "كم يستغرق تسليم كل ريلز؟",
+        answer: "بحسب تعقيد العمل، من يوم إلى ثلاثة أيام.",
+      },
+      {
+        question: "كم مرة يمكنني طلب التعديلات؟",
+        answer: "يشمل كل مشروع تعديلاً واحداً.",
+      },
+      {
+        question: "هل تقدمون خدمة التصوير أيضاً؟",
+        answer: "نعم، أقدم التصوير بشكل احترافي أيضاً.",
+      },
+    ],
     telegram: "تواصل عبر تيليغرام",
     call: "اتصل برضا",
     instagram: "شاهد إنستغرام",

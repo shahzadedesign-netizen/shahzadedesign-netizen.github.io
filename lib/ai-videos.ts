@@ -8,7 +8,7 @@ const posterExtensions = [".webp", ".jpg", ".jpeg", ".png"];
 export type AIVideo = {
   src: string;
   filename: string;
-  poster?: string;
+  poster: string;
 };
 
 export function getAIVideos(): AIVideo[] {
@@ -24,7 +24,7 @@ export function getAIVideos(): AIVideo[] {
   return entries
     .filter((entry) => entry.isFile() && videoExtensions.has(extname(entry.name).toLowerCase()))
     .sort((first, second) => first.name.localeCompare(second.name, undefined, { numeric: true, sensitivity: "base" }))
-    .map((entry) => {
+    .flatMap((entry) => {
       const basename = parse(entry.name).name;
       const posterCandidate = posterExtensions
         .map((extension) => `${basename}${extension}`)
@@ -32,12 +32,13 @@ export function getAIVideos(): AIVideo[] {
       const posterName = posterCandidate
         ? filenames.get(posterCandidate.toLowerCase())
         : undefined;
+      if (!posterName) return [];
       const publicPath = (filename: string) => `/data/ai-videos/${encodeURIComponent(filename)}`;
 
-      return {
+      return [{
         src: publicPath(entry.name),
         filename: entry.name,
-        poster: posterName ? publicPath(posterName) : undefined,
-      };
+        poster: publicPath(posterName),
+      }];
     });
 }

@@ -85,7 +85,7 @@ export default function ChoosingReelsArticle() {
               className="mt-4 inline-block font-semibold text-[var(--blue)] underline underline-offset-4"
               href="/#videos"
             >
-              دیدن نمونه‌کارهای ویدیویی
+              نمونه کار تدوین ریلز
             </a>
           </section>
         </div>

@@ -87,6 +87,12 @@ export default function GrowthCasesArticle() {
             >
               شروع گفت‌وگو دربارهٔ پروژه
             </a>
+            <a
+              className="mt-4 inline-block font-semibold text-[var(--blue)] underline underline-offset-4"
+              href="/#videos"
+            >
+              نمونه کار تدوین ریلز
+            </a>
           </section>
         </div>
       </article>

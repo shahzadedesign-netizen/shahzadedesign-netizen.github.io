@@ -18,6 +18,7 @@ export type BeforeAfterLabels = {
   slideRole: string;
   result: string;
   stageDescription: string;
+  projectStageLabel: string;
   followers: string;
   before: string;
   after: string;
@@ -35,6 +36,7 @@ const defaultLabels: BeforeAfterLabels = {
   slideRole: "اسلاید",
   result: "نتیجهٔ ثبت‌شده",
   stageDescription: "نمای پیج در شروع و پایان همکاری",
+  projectStageLabel: "صفحهٔ {project} در مرحلهٔ {stage}",
   followers: "افزایش دنبال‌کننده",
   before: "قبل",
   after: "بعد",
@@ -158,6 +160,7 @@ export default function BeforeAfterCarousel({
               project={project.title}
               stage={text.before}
               src={project.beforeImage}
+              text={text}
             />
             <div
               aria-hidden="true"
@@ -170,6 +173,7 @@ export default function BeforeAfterCarousel({
               project={project.title}
               stage={text.after}
               src={project.afterImage}
+              text={text}
             />
           </div>
         </article>
@@ -252,16 +256,18 @@ function ProjectPage({
   stage,
   src,
   emptyImage,
+  text,
 }: {
   project: string;
   stage: string;
   src: string;
   emptyImage: string;
+  text: BeforeAfterLabels;
 }) {
   return (
     <figure className="relative mx-auto w-full max-w-[330px]">
       <Iphone
-        aria-label={`صفحهٔ ${project} در مرحلهٔ ${stage}`}
+        aria-label={text.projectStageLabel.replace("{project}", project).replace("{stage}", stage)}
         className="drop-shadow-[0_18px_28px_rgba(27,36,64,.28)]"
         role="img"
       >

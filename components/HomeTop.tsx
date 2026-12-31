@@ -13,6 +13,8 @@ type HomeTopProps = {
   navLinks: { href: string; label: string }[];
   heroTitle: ReactNode;
   heroDescription: string;
+  heroNote: string;
+  heroImageAlt: string;
   heroWork: string;
   heroContact: string;
 };
@@ -26,6 +28,8 @@ export default function HomeTop({
   navLinks,
   heroTitle,
   heroDescription,
+  heroNote,
+  heroImageAlt,
   heroWork,
   heroContact,
 }: HomeTopProps) {
@@ -46,6 +50,7 @@ export default function HomeTop({
           <div className={styles.copy}>
             <h1 className={styles.title}>{heroTitle}</h1>
             <p className={styles.description}>{heroDescription}</p>
+            <p className={styles.heroNote}>{heroNote}</p>
             <div className={styles.actions}>
               <a className={`${styles.button} ${styles.primary}`} href="#videos">
                 {heroWork}
@@ -58,7 +63,7 @@ export default function HomeTop({
 
           <div className={styles.portraitFrame}>
             <Image
-              alt={name}
+              alt={heroImageAlt}
               className={styles.portraitImage}
               fill
               preload

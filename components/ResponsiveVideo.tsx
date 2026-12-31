@@ -8,7 +8,7 @@ export default function ResponsiveVideo({
   className = "",
 }: {
   src: string;
-  poster?: string;
+  poster: string;
   label: string;
   orientation?: "portrait" | "landscape";
   className?: string;

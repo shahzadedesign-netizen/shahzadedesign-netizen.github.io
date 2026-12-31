@@ -76,7 +76,7 @@ function ScreenVideo({
   autoPlay,
 }: {
   src: string
-  poster?: string
+  poster: string
   label?: string
   autoPlay: boolean
 }) {
@@ -120,7 +120,7 @@ function ScreenVideo({
       className="absolute inset-0 block size-full object-cover"
       src={src}
       poster={poster}
-      preload="metadata"
+      preload="none"
       controls={!autoPlay}
       loop
       muted
@@ -158,7 +158,7 @@ export function Iphone({
           borderRadius: `${percent(60, screen.width + bleed * 2)} / ${percent(60, screen.height + bleed * 2)}`,
         }}
       >
-        {videoSrc ? (
+        {videoSrc && src ? (
           <ScreenVideo
             src={videoSrc}
             poster={src}

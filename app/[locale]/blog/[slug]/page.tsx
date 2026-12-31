@@ -58,7 +58,7 @@ export default async function LocalizedArticlePage({ params }: Props) {
           <section className="rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8">
             <h2 className="mb-2 text-xl font-black sm:text-2xl">{article.takeawayTitle}</h2>
             <p>{article.takeaway}</p>
-            <a className="mt-4 inline-block font-semibold text-[var(--blue)] underline underline-offset-4" href={`/${locale}/#videos`}>{copy.heroWork}</a>
+            <a className="mt-4 inline-block font-semibold text-[var(--blue)] underline underline-offset-4" href={`/${locale}/#videos`}>{copy.videoPortfolioLink}</a>
           </section>
         </div>
         <p className="mt-8 rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-6">
