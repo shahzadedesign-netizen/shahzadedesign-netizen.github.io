@@ -2,8 +2,11 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
+import AIVideoSection from "../components/AIVideoSection";
 import HomeTop from "../components/HomeTop";
 import ResponsiveVideo from "../components/ResponsiveVideo";
+import { getAIVideos } from "../lib/ai-videos";
+import { aiVideoDescriptions } from "../lib/ai-video-copy";
 import { getCollectionImages } from "../lib/collection-images";
 import { blogArticles } from "./blog/articles";
 
@@ -149,6 +152,7 @@ export default function Home() {
         name="رضا دورقی"
         navLinks={[
           { href: "#videos", label: "تدوین ویدیو" },
+          { href: "#ai-videos", label: "ویدیوهای AI" },
           { href: "#design", label: "طراحی گرافیک" },
           { href: "#growth", label: "رشد پیج‌ها" },
           { href: "#about", label: "درباره من" },
@@ -185,6 +189,14 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <AIVideoSection
+          description="نمونه‌هایی از ویدیوهایی که با ابزارهای هوش مصنوعی ساخته‌ام."
+          descriptions={aiVideoDescriptions.fa}
+          emptyMessage="نمونه‌های ویدیویی AI به‌زودی اینجا قرار می‌گیرند."
+          title="ویدیوهای ساخته‌شده با هوش مصنوعی"
+          videos={getAIVideos()}
+        />
 
         <section className="scroll-mt-3 py-14" id="design">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">

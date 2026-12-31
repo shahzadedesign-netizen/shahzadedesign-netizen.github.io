@@ -2,10 +2,13 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import BeforeAfterCarousel from "./BeforeAfterCarousel";
+import AIVideoSection from "./AIVideoSection";
 import HomeTop from "./HomeTop";
 import LanguageSwitcher, { type SiteLocale } from "./LanguageSwitcher";
 import ResponsiveVideo from "./ResponsiveVideo";
 import { getCollectionImages } from "../lib/collection-images";
+import { getAIVideos } from "../lib/ai-videos";
+import { aiVideoDescriptions } from "../lib/ai-video-copy";
 import { localizedCopy, sitePath } from "../lib/localized-copy";
 
 const image = (name: string) =>
@@ -58,6 +61,7 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
         name={copy.name}
         navLinks={[
           { href: "#videos", label: copy.navVideos },
+          { href: "#ai-videos", label: copy.aiVideosNav },
           { href: "#design", label: copy.navDesign },
           { href: "#growth", label: copy.navGrowth },
           { href: "#about", label: copy.navAbout },
@@ -76,6 +80,14 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
             </article>)}
           </div>
         </section>
+
+        <AIVideoSection
+          description={copy.aiVideosDescription}
+          descriptions={aiVideoDescriptions[locale]}
+          emptyMessage={copy.aiVideosEmpty}
+          title={copy.aiVideosTitle}
+          videos={getAIVideos()}
+        />
 
         <section className="scroll-mt-3 py-14" id="design">
           <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black">{copy.designTitle}</h2><p className="max-w-[60ch] text-[var(--mute)]">{copy.designDescription}</p>

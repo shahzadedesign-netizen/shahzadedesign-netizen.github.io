@@ -23,6 +23,11 @@ export const localizedCopy = {
     videosTitle: "Reels and videos for social media",
     videosDescription:
       "From educational content to promotional videos, with a clear opening, considered pacing, and a message people understand.",
+    aiVideosNav: "AI videos",
+    aiVideosTitle: "Videos created with AI",
+    aiVideosDescription:
+      "A selection of videos I created with AI tools.",
+    aiVideosEmpty: "AI video samples will appear here soon.",
     videoDescriptions: [
       "A specialist introduces new technology and practical tools, then leaves viewers with a short lesson or a useful next step.",
       "Graphic-led editing and motion create an energetic, fast-moving format for brands looking for more dynamic content.",
@@ -118,6 +123,11 @@ export const localizedCopy = {
     videosTitle: "ريلز وفيديوهات لمنصات التواصل",
     videosDescription:
       "من المحتوى التعليمي إلى الفيديوهات الإعلانية، ببداية واضحة وإيقاع مدروس ورسالة سهلة الفهم.",
+    aiVideosNav: "فيديوهات AI",
+    aiVideosTitle: "فيديوهات منشأة بالذكاء الاصطناعي",
+    aiVideosDescription:
+      "مجموعة من الفيديوهات التي أنشأتها باستخدام أدوات الذكاء الاصطناعي.",
+    aiVideosEmpty: "ستُضاف نماذج فيديوهات الذكاء الاصطناعي هنا قريباً.",
     videoDescriptions: [
       "يقدّم المتخصص أحدث التقنيات والأدوات العملية، ثم يشارك المشاهد درساً قصيراً أو خطوة مفيدة تالية.",
       "مونتاج غني بالرسوم المتحركة يمنح الفيديو إيقاعاً حيوياً ومليئاً بالطاقة، للعلامات التي تريد محتوى أكثر حركة.",
