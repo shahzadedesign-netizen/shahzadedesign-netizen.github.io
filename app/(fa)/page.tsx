@@ -4,11 +4,13 @@ import Image from "next/image";
 import BeforeAfterCarousel from "../../components/BeforeAfterCarousel";
 import AIVideoSection from "../../components/AIVideoSection";
 import HomeTop from "../../components/HomeTop";
+import JsonLd from "../../components/JsonLd";
 import { ReelsFAQ, ReelsServices } from "../../components/ReelsServiceSections";
 import ResponsiveVideo from "../../components/ResponsiveVideo";
 import { getAIVideos } from "../../lib/ai-videos";
 import { aiVideoDescriptions, aiVideoTitles } from "../../lib/ai-video-copy";
-import { getCollectionImages } from "../../lib/collection-images";
+import { getCollectionImageAlt, getCollectionImages } from "../../lib/collection-images";
+import { organizationStructuredData } from "../../lib/structured-data";
 import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
@@ -123,7 +125,7 @@ const growthProjects = [
 ];
 
 const graphicItems = [
-  { filename: "g1-optimized.webp", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول" },
+  { filename: "g1-optimized.webp", alt: getCollectionImageAlt("g1-optimized.webp", "fa") },
   { filename: "g2.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش دوم" },
   { filename: "g3.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش سوم" },
   { filename: "g4.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش چهارم" },
@@ -134,10 +136,10 @@ const graphicItems = [
 export default function Home() {
   const collectionGraphicItems = getCollectionImages().filter((item) => item.shape === "wide");
   const availableGraphicItems = collectionGraphicItems.length > 0
-    ? collectionGraphicItems.map((item, index) => ({
+    ? collectionGraphicItems.map((item) => ({
         filename: item.filename,
         src: item.src,
-        alt: `نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش ${index + 1}`,
+        alt: getCollectionImageAlt(item.filename, "fa"),
       }))
     : graphicItems
         .filter((item) => dataImage(item.filename))
@@ -145,6 +147,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={organizationStructuredData("رضا دورقی")} />
       <HomeTop
         direction="rtl"
         heroContact="ثبت درخواست همکاری"

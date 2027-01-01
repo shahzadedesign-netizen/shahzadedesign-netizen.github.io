@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocalizedBlogFrame from "../../../components/LocalizedBlogFrame";
+import JsonLd from "../../../components/JsonLd";
 import { isLocalizedLocale, localizedCopy } from "../../../lib/localized-copy";
 import { socialImage } from "../../../lib/social-metadata";
+import { breadcrumbStructuredData } from "../../../lib/structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -27,6 +29,10 @@ export default async function LocalizedBlogIndex({ params }: Props) {
   const copy = localizedCopy[locale];
   return (
     <LocalizedBlogFrame locale={locale}>
+      <JsonLd data={breadcrumbStructuredData([
+        { name: locale === "ar" ? "الرئيسية" : "Home", path: `/${locale}/` },
+        { name: copy.navBlog, path: `/${locale}/blog/` },
+      ])} />
       <section className="border-b border-[var(--line)] py-10 sm:py-14">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--blue)]">{copy.navBlog}</p>
         <h1 className="mb-3 max-w-[18ch] text-3xl font-black leading-[1.35] sm:text-5xl">{copy.blogIndexTitle}</h1>

@@ -7,10 +7,12 @@ import HomeTop from "./HomeTop";
 import LanguageSwitcher, { type SiteLocale } from "./LanguageSwitcher";
 import { ReelsFAQ, ReelsServices } from "./ReelsServiceSections";
 import ResponsiveVideo from "./ResponsiveVideo";
-import { getCollectionImages } from "../lib/collection-images";
+import { getCollectionImageAlt, getCollectionImages } from "../lib/collection-images";
 import { getAIVideos } from "../lib/ai-videos";
 import { aiVideoDescriptions, aiVideoTitles } from "../lib/ai-video-copy";
 import { localizedCopy, sitePath } from "../lib/localized-copy";
+import JsonLd from "./JsonLd";
+import { organizationStructuredData } from "../lib/structured-data";
 
 const image = (name: string) =>
   existsSync(join(process.cwd(), "public", "data", "images", name))
@@ -50,6 +52,7 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
 
   return (
     <>
+      <JsonLd data={organizationStructuredData(copy.name)} />
       <HomeTop
         direction={direction}
         heroContact={copy.heroContact}
@@ -111,7 +114,7 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
                 key={filename}
               >
                 <Image
-                  alt={copy.designAlt}
+                  alt={getCollectionImageAlt(filename, locale)}
                   className="object-contain"
                   fill
                   loading="lazy"

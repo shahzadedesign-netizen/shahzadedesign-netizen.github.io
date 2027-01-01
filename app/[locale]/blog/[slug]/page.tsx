@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocalizedBlogFrame from "../../../../components/LocalizedBlogFrame";
+import JsonLd from "../../../../components/JsonLd";
 import { isLocalizedLocale, localizedCopy, supportedLocales } from "../../../../lib/localized-copy";
 import { socialImage } from "../../../../lib/social-metadata";
+import { articleStructuredData, breadcrumbStructuredData } from "../../../../lib/structured-data";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -46,6 +48,17 @@ export default async function LocalizedArticlePage({ params }: Props) {
   return (
     <LocalizedBlogFrame locale={locale} path={`blog/${slug}`}>
       <article className="mx-auto max-w-[760px] pt-8">
+        <JsonLd data={articleStructuredData({
+          headline: article.title,
+          description: article.description,
+          url: `https://shahzadedesign-netizen.github.io/${locale}/blog/${slug}/`,
+          language: copy.lang,
+        })} />
+        <JsonLd data={breadcrumbStructuredData([
+          { name: locale === "ar" ? "الرئيسية" : "Home", path: `/${locale}/` },
+          { name: copy.navBlog, path: `/${locale}/blog/` },
+          { name: article.title, path: `/${locale}/blog/${slug}/` },
+        ])} />
         <p className="mb-3 text-sm font-semibold text-[var(--blue)]">{article.category}</p>
         <h1 className="mb-4 text-3xl font-black leading-[1.35] sm:text-5xl">{article.title}</h1>
         <p className="mb-8 text-lg leading-8 text-[var(--mute)]">{article.intro}</p>

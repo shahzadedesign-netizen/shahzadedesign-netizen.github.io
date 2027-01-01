@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import BlogFrame from "../../../../components/BlogFrame";
+import JsonLd from "../../../../components/JsonLd";
 import { socialImage } from "../../../../lib/social-metadata";
+import { articleStructuredData, breadcrumbStructuredData } from "../../../../lib/structured-data";
+
+const articleHeadline = "چطور فرمت مناسب ریلز را برای کسب‌وکار انتخاب کنیم؟";
+const articleDescription = "با توجه به هدف محتوا، بین آموزش با حضور متخصص، موشن‌گرافیک، روایت بلاگری و ویدیوی جذب مشتری انتخاب کنید.";
 
 export const metadata: Metadata = {
   title: "چطور فرمت مناسب ریلز را انتخاب کنیم؟ | رضا دورقی",
@@ -28,9 +33,20 @@ export default function ChoosingReelsArticle() {
   return (
     <BlogFrame path="/blog/choosing-reels">
       <article className="pt-6">
+        <JsonLd data={articleStructuredData({
+          headline: articleHeadline,
+          description: articleDescription,
+          url: "https://shahzadedesign-netizen.github.io/blog/choosing-reels/",
+          language: "fa",
+        })} />
+        <JsonLd data={breadcrumbStructuredData([
+          { name: "خانه", path: "/" },
+          { name: "مطالب کاربردی", path: "/blog/" },
+          { name: articleHeadline, path: "/blog/choosing-reels/" },
+        ])} />
         <p className="mb-2 font-semibold text-[var(--blue)]">راهنمای ریلز</p>
         <h1 className="mb-4 text-3xl font-black leading-[1.5] sm:text-4xl">
-          چطور فرمت مناسب ریلز را برای کسب‌وکار انتخاب کنیم؟
+          {articleHeadline}
         </h1>
         <p className="mb-8 max-w-[70ch] text-lg text-[var(--mute)]">
           قبل از تدوین، مشخص کنید مخاطب بعد از دیدن ویدیو باید چه چیزی بفهمد یا

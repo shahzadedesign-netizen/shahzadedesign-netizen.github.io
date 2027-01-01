@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import BlogFrame from "../../../../components/BlogFrame";
+import JsonLd from "../../../../components/JsonLd";
 import { socialImage } from "../../../../lib/social-metadata";
+import { articleStructuredData, breadcrumbStructuredData } from "../../../../lib/structured-data";
+
+const articleHeadline = "نتایج چهار پروژهٔ رشد پیج در ۶۰ روز";
+const articleDescription = "مرور نتایج ثبت‌شده در چهار پروژهٔ رشد پیج در حوزه‌های آموزش هوش مصنوعی، آموزش اینستاگرام، پزشکی و طلا و جواهر.";
 
 export const metadata: Metadata = {
   title: "نتایج چهار پروژهٔ رشد پیج در ۶۰ روز | رضا دورقی",
@@ -35,9 +40,20 @@ export default function GrowthCasesArticle() {
   return (
     <BlogFrame path="/blog/growth-cases-60-days">
       <article className="pt-6">
+        <JsonLd data={articleStructuredData({
+          headline: articleHeadline,
+          description: articleDescription,
+          url: "https://shahzadedesign-netizen.github.io/blog/growth-cases-60-days/",
+          language: "fa",
+        })} />
+        <JsonLd data={breadcrumbStructuredData([
+          { name: "خانه", path: "/" },
+          { name: "مطالب کاربردی", path: "/blog/" },
+          { name: articleHeadline, path: "/blog/growth-cases-60-days/" },
+        ])} />
         <p className="mb-2 font-semibold text-[var(--blue)]">مطالعهٔ موردی</p>
         <h1 className="mb-4 text-3xl font-black leading-[1.5] sm:text-4xl">
-          نتایج چهار پروژهٔ رشد پیج در ۶۰ روز
+          {articleHeadline}
         </h1>
         <p className="mb-8 max-w-[70ch] text-lg text-[var(--mute)]">
           این چهار پروژه در حوزه‌های متفاوت اجرا شدند. مجموع افزایش دنبال‌کنندگان
