@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import "./globals.css";
-
-const googleAnalyticsId = "G-D4BZMN04ZF";
+import "../globals.css";
+import GoogleAnalytics from "../../components/GoogleAnalytics";
+import { siteIcon, socialImage } from "../../lib/social-metadata";
 
 export const metadata: Metadata = {
+  icons: { icon: siteIcon },
   metadataBase: new URL("https://shahzadedesign-netizen.github.io"),
   title: "تدوین ریلز و ویدیوی تبلیغاتی اینستاگرام | رضا دورقی",
   description:
@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     description:
       "نمونه‌کارهای تدوین ریلز، ویدیوهای تبلیغاتی و محتوای آموزشی را ببینید.",
     url: "/",
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [socialImage.url],
   },
 };
 
@@ -33,19 +38,8 @@ export default function RootLayout({
     <html lang="fa" dir="rtl">
       <body className="min-h-screen bg-[var(--bg)] font-sans text-[var(--ink)] leading-[1.9]">
         {children}
+        <GoogleAnalytics />
       </body>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${googleAnalyticsId}');
-        `}
-      </Script>
     </html>
   );
 }

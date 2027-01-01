@@ -68,7 +68,7 @@ export default function HomeTop({
               fill
               preload
               sizes="(max-width: 800px) 90vw, 440px"
-              src="/data/images/me-hero.png"
+              src="/data/images/me-hero.webp"
               unoptimized
             />
             <div className={styles.portraitCaption}>

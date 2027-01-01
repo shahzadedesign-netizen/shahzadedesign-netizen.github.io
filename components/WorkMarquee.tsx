@@ -6,10 +6,10 @@ type WorkItem = Pick<CollectionImage, "src" | "shape">;
 
 const fallbackFirstRow = [
   { src: "/data/images/v1.webp", shape: "portrait" },
-  { src: "/data/images/g1.webp", shape: "wide" },
+  { src: "/data/images/g1-optimized.webp", shape: "wide" },
   { src: "/data/images/ai-after.webp", shape: "portrait" },
   { src: "/data/images/v2.webp", shape: "portrait" },
-  { src: "/data/images/instagram-after.webp", shape: "portrait" },
+  { src: "/data/images/instagram-after-optimized.webp", shape: "portrait" },
   { src: "/data/images/v3.webp", shape: "portrait" },
 ] satisfies readonly WorkItem[];
 
@@ -18,7 +18,7 @@ const fallbackSecondRow = [
   { src: "/data/images/v4.webp", shape: "portrait" },
   { src: "/data/images/jewelry-after.webp", shape: "portrait" },
   { src: "/data/images/ai-before.webp", shape: "portrait" },
-  { src: "/data/images/g1.webp", shape: "wide" },
+  { src: "/data/images/g1-optimized.webp", shape: "wide" },
   { src: "/data/images/instagram-before.webp", shape: "portrait" },
 ] satisfies readonly WorkItem[];
 

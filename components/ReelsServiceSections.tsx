@@ -60,9 +60,9 @@ export function ReelsServices({
         <h2 className="mb-2 text-[clamp(1.6rem,3.5vw,2.4rem)] font-black leading-[1.5]">
           {copy.processTitle}
         </h2>
-        <ol className="portfolio-horizontal-scroll mt-5 grid grid-cols-5 gap-x-4 max-[800px]:flex max-[800px]:snap-x max-[800px]:snap-mandatory max-[800px]:overflow-x-auto max-[800px]:pb-2">
+        <ol className="mt-5 grid grid-cols-5 gap-4 max-[800px]:grid-cols-1 max-[800px]:gap-y-5">
           {copy.processSteps.map((step, index) => (
-            <li className="min-w-0 max-[800px]:w-[78%] max-[800px]:max-w-[320px] max-[800px]:flex-none max-[800px]:snap-start" key={step}>
+            <li className="min-w-0" key={step}>
               <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[14px] bg-[var(--media-bg)]">
                 <Image
                   alt=""

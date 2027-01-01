@@ -1,14 +1,14 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
-import BeforeAfterCarousel from "../components/BeforeAfterCarousel";
-import AIVideoSection from "../components/AIVideoSection";
-import HomeTop from "../components/HomeTop";
-import { ReelsFAQ, ReelsServices } from "../components/ReelsServiceSections";
-import ResponsiveVideo from "../components/ResponsiveVideo";
-import { getAIVideos } from "../lib/ai-videos";
-import { aiVideoDescriptions, aiVideoTitles } from "../lib/ai-video-copy";
-import { getCollectionImages } from "../lib/collection-images";
+import BeforeAfterCarousel from "../../components/BeforeAfterCarousel";
+import AIVideoSection from "../../components/AIVideoSection";
+import HomeTop from "../../components/HomeTop";
+import { ReelsFAQ, ReelsServices } from "../../components/ReelsServiceSections";
+import ResponsiveVideo from "../../components/ResponsiveVideo";
+import { getAIVideos } from "../../lib/ai-videos";
+import { aiVideoDescriptions, aiVideoTitles } from "../../lib/ai-video-copy";
+import { getCollectionImages } from "../../lib/collection-images";
 import { blogArticles } from "./blog/articles";
 
 const dataImage = (filename: string) =>
@@ -104,7 +104,7 @@ const growthProjects = [
     followers: "۷۰ هزار",
     theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]",
     beforeImage: dataImage("instagram-before.webp"),
-    afterImage: dataImage("instagram-after.webp"),
+    afterImage: dataImage("instagram-after-optimized.webp"),
   },
   {
     title: "پزشکی",
@@ -123,7 +123,7 @@ const growthProjects = [
 ];
 
 const graphicItems = [
-  { filename: "g1.webp", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول" },
+  { filename: "g1-optimized.webp", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش اول" },
   { filename: "g2.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش دوم" },
   { filename: "g3.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش سوم" },
   { filename: "g4.jpg", alt: "نمونه‌کار طراحی گرافیک برای شبکه‌های اجتماعی، بخش چهارم" },

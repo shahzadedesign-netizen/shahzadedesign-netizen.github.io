@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import BlogFrame from "../../../components/BlogFrame";
+import BlogFrame from "../../../../components/BlogFrame";
+import { socialImage } from "../../../../lib/social-metadata";
 
 export const metadata: Metadata = {
   title: "چطور فرمت مناسب ریلز را انتخاب کنیم؟ | رضا دورقی",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "راهنمای انتخاب قالب ویدیویی بر اساس پیام، مخاطب و هدف کسب‌وکار.",
     url: "/blog/choosing-reels/",
+    images: [socialImage],
   },
 };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocalizedHome from "../../components/LocalizedHome";
 import { isLocalizedLocale, localizedCopy, supportedLocales } from "../../lib/localized-copy";
+import { socialImage } from "../../lib/social-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: copy.seoTitle,
       description: copy.seoDescription,
       url: `/${locale}/`,
+      images: [socialImage],
     },
   };
 }

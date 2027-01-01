@@ -32,15 +32,15 @@ export default function LocalizedHome({ locale }: { locale: "en" | "ar" }) {
   const direction = locale === "ar" ? "rtl" : "ltr";
   const projects = [
     { title: copy.projectTitles[0], followers: locale === "ar" ? "١٢٠ ألفاً" : "120K", theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]", beforeImage: image("ai-before.webp"), afterImage: image("ai-after.webp") },
-    { title: copy.projectTitles[1], followers: locale === "ar" ? "٧٠ ألفاً" : "70K", theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]", beforeImage: image("instagram-before.webp"), afterImage: image("instagram-after.webp") },
+    { title: copy.projectTitles[1], followers: locale === "ar" ? "٧٠ ألفاً" : "70K", theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]", beforeImage: image("instagram-before.webp"), afterImage: image("instagram-after-optimized.webp") },
     { title: copy.projectTitles[2], followers: locale === "ar" ? "٢٧ ألفاً" : "27K", theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]", beforeImage: image("medical-before.webp"), afterImage: image("medical-after.webp") },
     { title: copy.projectTitles[3], followers: locale === "ar" ? "٥ آلاف" : "5K", theme: "bg-[linear-gradient(135deg,#211B4A_0%,#17133A_100%)]", beforeImage: image("jewelry-before.webp"), afterImage: image("jewelry-after.webp") },
   ];
   const carouselLabels = locale === "ar"
     ? { carouselLabel: "نتائج المشاريع", slideDescription: "المشروع {current} من {total}: {title}", slideRole: "شريحة", result: "نتيجة موثّقة", stageDescription: "الحساب في بداية التعاون ونهايته", projectStageLabel: "حساب {project} في مرحلة {stage}", followers: "زيادة المتابعين", before: "قبل", after: "بعد", previous: "المشروع السابق", next: "المشروع التالي", showProject: "عرض مشروع {title}", pause: "إيقاف العرض التلقائي", resume: "متابعة العرض التلقائي", emptyImage: "لم تُضف صورة الحساب لمرحلة «{stage}» بعد." }
     : { carouselLabel: "Project results", slideDescription: "Project {current} of {total}: {title}", slideRole: "slide", result: "Recorded result", stageDescription: "The page at the start and end of the project", projectStageLabel: "{project} page at the {stage} stage", followers: "Follower growth", before: "Before", after: "After", previous: "Previous project", next: "Next project", showProject: "Show {title} project", pause: "Pause autoplay", resume: "Resume autoplay", emptyImage: "The page image for “{stage}” has not been added yet." };
-  const videoFiles = ["v1", "V2", "V3", "V4"];
-  const graphicFiles = ["g1.webp", "g2.jpg", "g3.jpg", "g4.jpg", "g5.jpg", "g6.jpg"];
+  const videoFiles = ["v1", "v2", "v3", "v4"];
+  const graphicFiles = ["g1-optimized.webp", "g2.jpg", "g3.jpg", "g4.jpg", "g5.jpg", "g6.jpg"];
   const collectionGraphicFiles = getCollectionImages().filter((item) => item.shape === "wide");
   const availableGraphicFiles = collectionGraphicFiles.length > 0
     ? collectionGraphicFiles

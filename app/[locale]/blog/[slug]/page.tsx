@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LocalizedBlogFrame from "../../../../components/LocalizedBlogFrame";
 import { isLocalizedLocale, localizedCopy, supportedLocales } from "../../../../lib/localized-copy";
+import { socialImage } from "../../../../lib/social-metadata";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ar: `/ar/blog/${slug}/`,
       },
     },
-    openGraph: { type: "article", title: article.title, description: article.description, url: path },
+    openGraph: { type: "article", title: article.title, description: article.description, url: path, images: [socialImage] },
   };
 }
 

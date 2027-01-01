@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import BlogFrame from "../../components/BlogFrame";
+import BlogFrame from "../../../components/BlogFrame";
+import { socialImage } from "../../../lib/social-metadata";
 import { blogArticles } from "./articles";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "راهنماها و تجربه‌های عملی دربارهٔ انتخاب فرمت ریلز و برنامه‌ریزی محتوا.",
     url: "/blog/",
+    images: [socialImage],
   },
 };
 

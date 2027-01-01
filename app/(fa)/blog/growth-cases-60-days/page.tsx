@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import BlogFrame from "../../../components/BlogFrame";
+import BlogFrame from "../../../../components/BlogFrame";
+import { socialImage } from "../../../../lib/social-metadata";
 
 export const metadata: Metadata = {
   title: "نتایج چهار پروژهٔ رشد پیج در ۶۰ روز | رضا دورقی",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "چهار پروژه در حوزه‌های متفاوت، با برنامهٔ محتوای متناسب با هر کسب‌وکار.",
     url: "/blog/growth-cases-60-days/",
+    images: [socialImage],
   },
 };
 

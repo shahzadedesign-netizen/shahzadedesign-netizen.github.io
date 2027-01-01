@@ -6,10 +6,10 @@ export const localizedCopy = {
   en: {
     lang: "en",
     dir: "ltr",
-    seoTitle: "Instagram Reels Editing & Promotional Videos | Reza Douraghi",
+    seoTitle: "Instagram Reels Editing & Promotional Videos | Reza Dooraghi",
     seoDescription:
-      "Instagram Reels editing and promotional and educational videos, from idea and scripting to editing and design. Explore Reza Douraghi’s work and project results.",
-    name: "Reza Douraghi",
+      "Instagram Reels editing and promotional and educational videos, from idea and scripting to editing and design. Explore Reza Dooraghi’s work and project results.",
+    name: "Reza Dooraghi",
     navVideos: "Video editing",
     navDesign: "Graphic design",
     navGrowth: "Page growth",
@@ -19,8 +19,8 @@ export const localizedCopy = {
     heroDescription:
       "From concept and scripting to editing and design, videos shaped around your audience and business goal.",
     heroNote:
-      "I'm Reza Douraghi, a Reels editor. I work with clients in person and online.",
-    heroImageAlt: "Portrait of Reza Douraghi, Reels editor and graphic designer",
+      "I'm Reza Dooraghi, a Reels editor. I work with clients in person and online.",
+    heroImageAlt: "Portrait of Reza Dooraghi, Reels editor and graphic designer",
     heroWork: "View selected work",
     videoPortfolioLink: "Reels editing portfolio",
     heroContact: "Discuss a project",
@@ -55,8 +55,8 @@ export const localizedCopy = {
     growthTotalDescription:
       "combined follower growth across four recent projects in 60 days",
     projectTitles: ["AI education", "Instagram education", "Healthcare", "Jewelry"],
-    aboutTitle: "Reza Douraghi | Video editor and graphic designer",
-    aboutImageAlt: "Portrait of Reza Douraghi, video editor and graphic designer",
+    aboutTitle: "Reza Dooraghi | Video editor and graphic designer",
+    aboutImageAlt: "Portrait of Reza Dooraghi, video editor and graphic designer",
     aboutDescription:
       "I have worked in visual content for more than seven years. I bring editing, graphic design, and content planning together to create work that fits the brand and communicates clearly.",
     blogTitle: "Guides to video content",
@@ -326,6 +326,7 @@ export function isLocalizedLocale(value: string): value is LocalizedLocale {
 
 export function sitePath(locale: SiteLocale, path = ""): string {
   const prefix = locale === "fa" ? "" : `/${locale}`;
+  if (path.startsWith("#")) return `${prefix}/${path.replace(/\/+$/g, "")}`;
   const normalizedPath = path ? `/${path.replace(/^\/+|\/+$/g, "")}` : "";
   return `${prefix}${normalizedPath}/` || "/";
 }
